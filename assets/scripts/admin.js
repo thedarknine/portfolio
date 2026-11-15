@@ -1,9 +1,9 @@
 /*
- * Scripts de l'admin, chargés par DashboardController::configureAssets().
+ * Admin scripts, loaded by DashboardController::configureAssets().
  */
 
-// Toasts : les messages de succès et d'information disparaissent seuls ;
-// les avertissements et les erreurs restent jusqu'à ce qu'on les ferme.
+// Toasts: success and info messages close on their own;
+// warnings and errors stay until they are closed.
 const TOAST_DELAY = 5000;
 
 function dismiss(alert) {
@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
     for (const alert of toasts) {
         let timer = setTimeout(() => dismiss(alert), TOAST_DELAY);
 
-        // Pause au survol, pour laisser le temps de lire
+        // Pause on hover, to leave time to read
         alert.addEventListener('mouseenter', () => clearTimeout(timer));
         alert.addEventListener('mouseleave', () => {
             timer = setTimeout(() => dismiss(alert), TOAST_DELAY);

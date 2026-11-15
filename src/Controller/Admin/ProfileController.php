@@ -25,13 +25,13 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 /**
- * Page « Double authentification » de l'admin.
+ * « Double authentification » page of the admin.
  *
- * L'affichage (GET) ne modifie jamais la base. Deux formulaires POST, protégés par CSRF :
- * - « generate » crée la clé si l'utilisateur n'en a pas encore ;
- * - « reveal » affiche la clé après confirmation du mot de passe, dans cette seule réponse.
+ * Displaying the page (GET) never writes to the database. Two POST forms, protected by CSRF:
+ * - "generate" creates the secret when the user has none yet;
+ * - "reveal" shows the secret after the password is confirmed, in that response only.
  *
- * Les formulaires visent la route par ea_url().setRoute() pour garder le contexte EasyAdmin.
+ * The forms target the route through ea_url().setRoute() to keep the EasyAdmin context.
  */
 #[IsGranted('ROLE_ADMIN')]
 final class ProfileController extends AbstractController
@@ -76,7 +76,7 @@ final class ProfileController extends AbstractController
                     return $this->redirectToProfile();
                 }
 
-                // Affichée dans cette réponse uniquement : un rechargement la masque de nouveau
+                // Shown in this response only: reloading the page hides it again
                 $secretKey = trim(chunk_split((string) $user->getGoogleAuthenticatorSecret(), 4, ' '));
             }
         }
@@ -87,7 +87,7 @@ final class ProfileController extends AbstractController
             'secretKey' => $secretKey,
         ]);
 
-        // La page peut contenir la clé : jamais en cache
+        // The page may contain the secret: never cache it
         $response->headers->set('Cache-Control', 'no-store');
 
         return $response;
