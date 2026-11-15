@@ -1,0 +1,63 @@
+{% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% block page_title %}Double authentification{% endblock %}
+{% block content_title %}Mon Profil Sécurisé{% endblock %}
+
+{% block main %}
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title text-success"><i class="fas fa-shield-alt"></i> Double Authentification (2FA)</h5>
+
+                    {% if not enabled %}
+                        <p class="card-text">
+                            Aucune clé n’est encore configurée pour ton compte. Génère-la, puis ajoute-la dans ton
+                            application de sécurité (Bitwarden, Aegis, Authy, etc.).
+                        </p>
+                        <form method="post" action="{{ ea_url().setRoute('admin_profile') }}">
+                            <input type="hidden" name="action" value="generate">
+                            <input type="hidden" name="_token" value="{{ csrf_token('profile_generate') }}">
+                            <button class="btn btn-primary" type="submit"><i class="fa fa-key"></i> Générer ma clé</button>
+                        </form>
+                    {% elseif secretKey %}
+                        <p class="card-text">
+                            Sécurisez votre accès en ajoutant manuellement cette clé dans votre application de sécurité
+                            (Bitwarden, Aegis, Authy, etc.).
+                        </p>
+
+                        <div class="alert alert-dark text-center my-4 font-monospace fs-4">
+                            <strong>{{ secretKey }}</strong>
+                        </div>
+
+                        <div class="alert alert-info small">
+                            <strong>Type de clé :</strong> Basée sur le temps (TOTP)<br>
+                            <strong>Identifiant / Compte :</strong> {{ user.email }}<br>
+                            <strong>Éditeur / Fournisseur :</strong> Nine Labs
+                        </div>
+
+                        <p class="text-muted small">
+                            <i class="fas fa-info-circle"></i> <strong>Comment faire ?</strong> Dans votre application 2FA, créez un nouveau compte, choisissez "Saisir une clé de configuration", collez la clé ci-dessus, et validez. Elle commencera à générer vos codes à 6 chiffres.
+                        </p>
+
+                        <a class="btn btn-secondary" href="{{ ea_url().setRoute('admin_profile') }}"><i class="fa fa-eye-slash"></i> Masquer la clé</a>
+                    {% else %}
+                        <p class="card-text">
+                            La double authentification est active. La clé est masquée : confirme ton mot de passe pour
+                            l’afficher, par exemple pour configurer un nouvel appareil.
+                        </p>
+                        <form method="post" action="{{ ea_url().setRoute('admin_profile') }}" class="d-flex flex-wrap gap-2 align-items-end">
+                            <input type="hidden" name="action" value="reveal">
+                            <input type="hidden" name="_token" value="{{ csrf_token('profile_reveal') }}">
+                            <div class="flex-grow-1">
+                                <label class="form-label" for="profile-password">Mot de passe</label>
+                                <input class="form-control" id="profile-password" type="password" name="password" autocomplete="current-password" required>
+                            </div>
+                            <button class="btn btn-primary" type="submit"><i class="fa fa-eye"></i> Afficher la clé</button>
+                        </form>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
