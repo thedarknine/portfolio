@@ -9,6 +9,7 @@ decision once it is made.
 - [Theme](#theme)
 - [Notifications](#notifications)
 - [Custom pages](#custom-pages)
+- [Adding a CRUD](#adding-a-crud)
 
 ## EasyAdmin
 
@@ -89,3 +90,50 @@ A page of the admin that is not a CRUD page (the dashboard, the 2FA page):
 
 The dashboard itself is rendered by `DashboardController::index()`, which returns
 `$this->render('admin/dashboard.html.twig')` instead of the default welcome page.
+
+## Adding a CRUD
+
+The first CRUD controllers (arcade categories, creation types) set the pattern. There is no shared base class for
+CRUD controllers yet: it will be decided once a few different CRUD controllers exist.
+
+1. Generate the controller with the maker: `bin/console make:admin:crud "App\Entity\ArcadeType"`.
+2. Complete what the maker leaves out:
+   - `declare(strict_types=1)` and the file header;
+   - the `@extends AbstractCrudController<ArcadeType>` PHPDoc, required by PHPStan;
+   - `#[\Override]` on the overridden methods;
+   - `configureFields()`, generated as a comment with fields that do not match the entity. Without it, EasyAdmin
+     shows every property, `createdAt` and `updatedAt` included.
+3. Add a field for every required property of the entity: `slug` is `NotBlank` and unique, so creating an entity
+   without it fails.
+4. Add the menu entry in `DashboardController::configureMenuItems()` with `MenuItem::linkTo()`.
+5. Check the routes with `bin/console debug:router`, then the list, new, edit and delete pages in the browser.
+6. Add a test (below), then run `task qa`.
+
+### Testing a CRUD
+
+CRUD tests extend `tests/Integration/Controller/Admin/AdminCrudTestCase`, which extends EasyAdmin's
+`AbstractCrudTestCase`, logs an administrator in and returns the dashboard. A test only declares its controller:
+
+```php
+/**
+ * @extends AdminCrudTestCase<ArcadeTypeCrudController>
+ */
+final class ArcadeTypeCrudControllerTest extends AdminCrudTestCase
+{
+    #[\Override]
+    protected function getControllerFqcn(): string
+    {
+        return ArcadeTypeCrudController::class;
+    }
+}
+```
+
+Each CRUD test checks three things:
+
+- the list: `generateIndexUrl()`, then `assertIndexColumnExists()` / `assertIndexColumnNotExists()`;
+- the form: `generateNewFormUrl()`, then `assertFormFieldExists()` / `assertFormFieldNotExists()`;
+- a real creation: fill `$this->getEntityFormSelector()` with fields named after the entity
+  (`ArcadeType[name]`), submit, assert the redirect and find the entity in the database.
+
+The helpers are listed in `.claude/skills/easyadmin/references/api.md` (`Test\Trait\*` sections).
+
