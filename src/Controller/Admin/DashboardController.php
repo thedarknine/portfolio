@@ -28,11 +28,13 @@ use Symfony\Component\Security\Core\User\UserInterface;
 #[AdminDashboard(routePath: '/backstage', routeName: 'admin')]
 class DashboardController extends AbstractDashboardController
 {
+    #[\Override]
     public function index(): Response
     {
         return $this->render('admin/dashboard.html.twig');
     }
 
+    #[\Override]
     public function configureDashboard(): Dashboard
     {
         return Dashboard::new()
@@ -47,12 +49,14 @@ class DashboardController extends AbstractDashboardController
             );
     }
 
+    #[\Override]
     public function configureMenuItems(): iterable
     {
         yield MenuItem::linkToDashboard('Dashboard', 'fa fa-home');
         // yield MenuItem::linkTo(SomeCrudController::class, 'The Label', 'fas fa-list');
     }
 
+    #[\Override]
     public function configureUserMenu(UserInterface $user): UserMenu
     {
         return parent::configureUserMenu($user)
@@ -61,6 +65,7 @@ class DashboardController extends AbstractDashboardController
             ]);
     }
 
+    #[\Override]
     public function configureAssets(): Assets
     {
         return parent::configureAssets()
