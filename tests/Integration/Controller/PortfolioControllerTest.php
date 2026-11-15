@@ -91,16 +91,16 @@ class PortfolioControllerTest extends WebTestCase
         $this->assertResponseStatusCodeSame(404);
     }
 
-    // /**
-    //  * Test admin zone is protected and redirects anonymous users.
-    //  */
-    // public function testAdminZoneIsProtected(): void
-    // {
-    //     $this->client->request('GET', '/backstage');
+    /**
+     * Test admin zone is protected and redirects anonymous users.
+     */
+    public function testAdminZoneIsProtected(): void
+    {
+        $this->client->request('GET', '/backstage');
 
-    //     // Check anonymous user is redirected (usually to /login)
-    //     $this->assertResponseRedirects();
-    // }
+        // Check anonymous user is redirected (usually to /login)
+        $this->assertResponseRedirects();
+    }
 
     /**
      * Test experience slug page loads successfully with valid job and page slug.
