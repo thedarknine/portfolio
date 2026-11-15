@@ -82,7 +82,7 @@ class ScreenshotValidationTest extends KernelTestCase
 
         $this->assertGreaterThan(0, $violations->count());
         $this->assertSame('filename', $violations[0]->getPropertyPath());
-        $this->assertSame('This value should not be blank.', $violations[0]->getMessage());
+        $this->assertSame('Cette valeur ne doit pas être vide.', $violations[0]->getMessage());
     }
 
     public function testDescriptionMustNotBeBlank(): void
@@ -97,7 +97,7 @@ class ScreenshotValidationTest extends KernelTestCase
 
         $this->assertGreaterThan(0, $violations->count());
         $this->assertSame('description', $violations[0]->getPropertyPath());
-        $this->assertSame('This value should not be blank.', $violations[0]->getMessage());
+        $this->assertSame('Cette valeur ne doit pas être vide.', $violations[0]->getMessage());
     }
 
     public function testPositionMustNotBeBlank(): void
