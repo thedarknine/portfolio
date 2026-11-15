@@ -12,7 +12,6 @@
         "doctrine/doctrine-bundle": "^3.4.1",
         "doctrine/doctrine-migrations-bundle": "^4.0.1",
         "doctrine/orm": "^3.8.0",
-        "easycorp/easyadmin-bundle": "^5.10.1",
         "gedmo/doctrine-extensions": "^3.22.2",
         "nelmio/security-bundle": "^3.9",
         "nesbot/carbon": "^3.15.1",

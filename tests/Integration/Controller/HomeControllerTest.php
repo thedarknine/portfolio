@@ -51,16 +51,16 @@ class HomeControllerTest extends WebTestCase
         $this->assertResponseIsSuccessful();
     }
 
-    /**
-     * Test admin zone is protected and redirects anonymous users.
-     */
-    public function testAdminZoneIsProtected(): void
-    {
-        $this->client->request('GET', '/backstage');
+    // /**
+    //  * Test admin zone is protected and redirects anonymous users.
+    //  */
+    // public function testAdminZoneIsProtected(): void
+    // {
+    //     $this->client->request('GET', '/backstage');
 
-        // Check anonymous user is redirected (usually to /login)
-        $this->assertResponseRedirects();
-    }
+    //     // Check anonymous user is redirected (usually to /login)
+    //     $this->assertResponseRedirects();
+    // }
 
     /**
      * Create on the fly the minimal structures in your test database
