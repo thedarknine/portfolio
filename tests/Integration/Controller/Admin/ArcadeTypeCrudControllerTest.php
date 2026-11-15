@@ -13,33 +13,13 @@ declare(strict_types=1);
 namespace App\Tests\Integration\Controller\Admin;
 
 use App\Controller\Admin\ArcadeTypeCrudController;
-use App\Controller\Admin\DashboardController;
 use App\Entity\ArcadeType;
-use App\Entity\User;
-use EasyCorp\Bundle\EasyAdminBundle\Test\AbstractCrudTestCase;
 
 /**
- * @extends AbstractCrudTestCase<ArcadeTypeCrudController>
+ * @extends AdminCrudTestCase<ArcadeTypeCrudController>
  */
-final class ArcadeTypeCrudControllerTest extends AbstractCrudTestCase
+final class ArcadeTypeCrudControllerTest extends AdminCrudTestCase
 {
-    #[\Override]
-    protected function setUp(): void
-    {
-        parent::setUp();
-
-        // The base class logs nobody in and loads no fixtures
-        $admin = new User()
-            ->setEmail('admin@portfolio.test')
-            ->setRoles(['ROLE_ADMIN'])
-            ->setPassword('any_hash')
-            ->setGoogleAuthenticatorSecret('TESTSECRETTESTSECRET');
-        $this->entityManager->persist($admin);
-        $this->entityManager->flush();
-
-        $this->client->loginUser($admin);
-    }
-
     public function testIndexListsTheCategories(): void
     {
         $this->client->request('GET', $this->generateIndexUrl());
@@ -81,11 +61,5 @@ final class ArcadeTypeCrudControllerTest extends AbstractCrudTestCase
     protected function getControllerFqcn(): string
     {
         return ArcadeTypeCrudController::class;
-    }
-
-    #[\Override]
-    protected function getDashboardFqcn(): string
-    {
-        return DashboardController::class;
     }
 }
