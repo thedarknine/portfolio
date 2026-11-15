@@ -78,7 +78,8 @@ A page of the admin that is not a CRUD page (the dashboard, the 2FA page):
 
 - extends `@EasyAdmin/page/content.html.twig` and fills its blocks: `page_title` (browser tab), `content_title`
   (heading of the page) and `main` (content). Do not override `content`: it replaces the header and loses the
-  styles EasyAdmin applies to `main`.
+  styles EasyAdmin applies to `main`. In the rendered page, that block is `<section id="main">`, not a `<main>`
+  element: target `#main` in tests.
 - needs the **admin context**: it must be reached through the dashboard URL (`?routeName=…`), otherwise `ea` is
   `null` and the layout fails (« Impossible to access an attribute ("i18n") on a null variable »). Link it with
   `MenuItem::linkToRoute()` in the menu, `ea_url().setRoute('…')` in Twig (forms included), and
