@@ -56,6 +56,8 @@ class DashboardController extends AbstractDashboardController
 
         yield MenuItem::linkTo(ArcadeTypeCrudController::class, 'Arcade > Catégories', 'fa-solid fa-gamepad');
         yield MenuItem::linkTo(CreationTypeCrudController::class, 'Types > Créations', 'fa fa-brush');
+        yield MenuItem::linkTo(SkillTypeCrudController::class, 'Types > Compétences', 'fa fa-code');
+
         // yield MenuItem::linkTo(SomeCrudController::class, 'The Label', 'fas fa-list');
     }
 
