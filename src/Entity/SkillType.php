@@ -13,6 +13,7 @@ namespace App\Entity;
 use App\Entity\Interface\SortableEntityInterface;
 use App\Entity\Traits\LogoableTrait;
 use App\Entity\Traits\NameableTrait;
+use App\Entity\Traits\PublishableTrait;
 use App\Entity\Traits\SlugableTrait;
 use App\Entity\Traits\SortableTrait;
 use App\Entity\Traits\TimeStampableTrait;
@@ -31,6 +32,7 @@ class SkillType implements SortableEntityInterface
     use NameableTrait;
     use SlugableTrait;
     use LogoableTrait;
+    use PublishableTrait;
     use SortableTrait;
 
     #[ORM\Id]
@@ -44,9 +46,6 @@ class SkillType implements SortableEntityInterface
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $description = null;
-
-    #[ORM\Column]
-    private bool $deleted = false;
 
     public function __construct()
     {
@@ -96,18 +95,6 @@ class SkillType implements SortableEntityInterface
     public function setDescription(?string $description): static
     {
         $this->description = $description;
-
-        return $this;
-    }
-
-    public function isDeleted(): ?bool
-    {
-        return $this->deleted;
-    }
-
-    public function setDeleted(bool $deleted): static
-    {
-        $this->deleted = $deleted;
 
         return $this;
     }

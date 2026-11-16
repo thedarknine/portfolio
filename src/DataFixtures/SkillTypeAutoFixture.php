@@ -13,7 +13,7 @@ class SkillTypeAutoFixture extends Fixture implements FixtureGroupInterface
     {
         $skillType0 = new SkillType();
         $skillType0->setDescription(null);
-        $skillType0->setDeleted(true);
+        $skillType0->setPublished(false);
         $skillType0->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skillType0->setUpdatedAt(new \DateTime('2026-07-04 19:18:21'));
         $skillType0->setName('Méthodologie et Agilité');
@@ -25,7 +25,7 @@ class SkillTypeAutoFixture extends Fixture implements FixtureGroupInterface
 
         $skillType1 = new SkillType();
         $skillType1->setDescription(null);
-        $skillType1->setDeleted(true);
+        $skillType1->setPublished(false);
         $skillType1->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skillType1->setUpdatedAt(new \DateTime('2026-05-26 07:39:44'));
         $skillType1->setName('Design');
@@ -37,7 +37,7 @@ class SkillTypeAutoFixture extends Fixture implements FixtureGroupInterface
 
         $skillType2 = new SkillType();
         $skillType2->setDescription(null);
-        $skillType2->setDeleted(true);
+        $skillType2->setPublished(false);
         $skillType2->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skillType2->setUpdatedAt(new \DateTime('2026-05-24 18:29:36'));
         $skillType2->setName('Back-End');
@@ -49,7 +49,7 @@ class SkillTypeAutoFixture extends Fixture implements FixtureGroupInterface
 
         $skillType3 = new SkillType();
         $skillType3->setDescription(null);
-        $skillType3->setDeleted(true);
+        $skillType3->setPublished(false);
         $skillType3->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skillType3->setUpdatedAt(new \DateTime('2026-05-24 18:29:36'));
         $skillType3->setName('Front-End');
@@ -61,7 +61,7 @@ class SkillTypeAutoFixture extends Fixture implements FixtureGroupInterface
 
         $skillType4 = new SkillType();
         $skillType4->setDescription(null);
-        $skillType4->setDeleted(true);
+        $skillType4->setPublished(false);
         $skillType4->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skillType4->setUpdatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skillType4->setName('Systèmes et Administration');
@@ -73,7 +73,7 @@ class SkillTypeAutoFixture extends Fixture implements FixtureGroupInterface
 
         $skillType5 = new SkillType();
         $skillType5->setDescription('<div>Mon cœur de métier historique. J\'aime concevoir des architectures back-end propres, scalables et performantes.</div>');
-        $skillType5->setDeleted(false);
+        $skillType5->setPublished(true);
         $skillType5->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skillType5->setUpdatedAt(new \DateTime('2026-07-04 19:18:21'));
         $skillType5->setName('Architecture & Développement');
@@ -85,7 +85,7 @@ class SkillTypeAutoFixture extends Fixture implements FixtureGroupInterface
 
         $skillType6 = new SkillType();
         $skillType6->setDescription('<div>Faire le pont entre la vision business, le design et les contraintes techniques de l\'équipe de R&amp;D.</div>');
-        $skillType6->setDeleted(false);
+        $skillType6->setPublished(true);
         $skillType6->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skillType6->setUpdatedAt(new \DateTime('2026-06-09 14:38:12'));
         $skillType6->setName('Product Ownership');
@@ -97,7 +97,7 @@ class SkillTypeAutoFixture extends Fixture implements FixtureGroupInterface
 
         $skillType7 = new SkillType();
         $skillType7->setDescription('<div>Parce qu\'un bon code ou une bonne feature ne valent rien sans une expérience utilisateur fluide et intuitive.</div>');
-        $skillType7->setDeleted(false);
+        $skillType7->setPublished(true);
         $skillType7->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skillType7->setUpdatedAt(new \DateTime('2026-06-09 14:38:19'));
         $skillType7->setName('Design & UX/UI');
@@ -109,7 +109,7 @@ class SkillTypeAutoFixture extends Fixture implements FixtureGroupInterface
 
         $skillType8 = new SkillType();
         $skillType8->setDescription('<div>Les indispensables qui fluidifient mon workflow et mes collaborations en équipe.</div>');
-        $skillType8->setDeleted(false);
+        $skillType8->setPublished(true);
         $skillType8->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skillType8->setUpdatedAt(new \DateTime('2026-07-04 19:18:21'));
         $skillType8->setName('Méthodologies & Outils du quotidien');

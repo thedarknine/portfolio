@@ -18,7 +18,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill0->setStartYear(2018);
         $skill0->setEndYear(2024);
         $skill0->setLevel(8);
-        $skill0->setDisplay(true);
+        $skill0->setPublished(true);
         $skill0->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill0->setUpdatedAt(new \DateTime('2026-05-25 08:08:30'));
         $skill0->setName('Jira');
@@ -37,7 +37,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill1->setStartYear(2018);
         $skill1->setEndYear(null);
         $skill1->setLevel(6);
-        $skill1->setDisplay(false);
+        $skill1->setPublished(false);
         $skill1->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill1->setUpdatedAt(new \DateTime('2026-05-25 08:08:30'));
         $skill1->setName('Agile');
@@ -56,7 +56,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill2->setStartYear(2017);
         $skill2->setEndYear(2022);
         $skill2->setLevel(7);
-        $skill2->setDisplay(false);
+        $skill2->setPublished(false);
         $skill2->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill2->setUpdatedAt(new \DateTime('2026-05-25 08:08:30'));
         $skill2->setName('Trello');
@@ -75,7 +75,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill3->setStartYear(2022);
         $skill3->setEndYear(2024);
         $skill3->setLevel(6);
-        $skill3->setDisplay(false);
+        $skill3->setPublished(false);
         $skill3->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill3->setUpdatedAt(new \DateTime('2026-05-25 08:09:01'));
         $skill3->setName('Product Disc');
@@ -94,7 +94,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill4->setStartYear(2018);
         $skill4->setEndYear(2024);
         $skill4->setLevel(6);
-        $skill4->setDisplay(true);
+        $skill4->setPublished(true);
         $skill4->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill4->setUpdatedAt(new \DateTime('2026-05-25 08:09:01'));
         $skill4->setName('Confluence');
@@ -113,7 +113,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill5->setStartYear(2018);
         $skill5->setEndYear(2022);
         $skill5->setLevel(7);
-        $skill5->setDisplay(true);
+        $skill5->setPublished(true);
         $skill5->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill5->setUpdatedAt(new \DateTime('2026-05-25 07:38:10'));
         $skill5->setName('Miro');
@@ -132,7 +132,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill6->setStartYear(2020);
         $skill6->setEndYear(null);
         $skill6->setLevel(7);
-        $skill6->setDisplay(true);
+        $skill6->setPublished(true);
         $skill6->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill6->setUpdatedAt(new \DateTime('2026-05-25 08:08:30'));
         $skill6->setName('Figma');
@@ -151,7 +151,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill7->setStartYear(2018);
         $skill7->setEndYear(2021);
         $skill7->setLevel(6);
-        $skill7->setDisplay(true);
+        $skill7->setPublished(true);
         $skill7->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill7->setUpdatedAt(new \DateTime('2026-05-25 08:08:30'));
         $skill7->setName('Moqups');
@@ -170,7 +170,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill8->setStartYear(2010);
         $skill8->setEndYear(2022);
         $skill8->setLevel(5);
-        $skill8->setDisplay(true);
+        $skill8->setPublished(true);
         $skill8->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill8->setUpdatedAt(new \DateTime('2026-05-25 08:08:30'));
         $skill8->setName('Illustrator');
@@ -189,7 +189,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill9->setStartYear(2006);
         $skill9->setEndYear(2017);
         $skill9->setLevel(3);
-        $skill9->setDisplay(true);
+        $skill9->setPublished(true);
         $skill9->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill9->setUpdatedAt(new \DateTime('2026-05-25 08:09:01'));
         $skill9->setName('Photoshop');
@@ -208,7 +208,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill10->setStartYear(2005);
         $skill10->setEndYear(null);
         $skill10->setLevel(8);
-        $skill10->setDisplay(true);
+        $skill10->setPublished(true);
         $skill10->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill10->setUpdatedAt(new \DateTime('2026-05-25 07:38:08'));
         $skill10->setName('MySQL');
@@ -227,7 +227,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill11->setStartYear(2017);
         $skill11->setEndYear(2022);
         $skill11->setLevel(7);
-        $skill11->setDisplay(true);
+        $skill11->setPublished(true);
         $skill11->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill11->setUpdatedAt(new \DateTime('2026-05-25 08:08:30'));
         $skill11->setName('MongoDB');
@@ -246,7 +246,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill12->setStartYear(2022);
         $skill12->setEndYear(2023);
         $skill12->setLevel(2);
-        $skill12->setDisplay(false);
+        $skill12->setPublished(false);
         $skill12->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill12->setUpdatedAt(new \DateTime('2026-05-25 08:08:30'));
         $skill12->setName('GraphDB');
@@ -265,7 +265,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill13->setStartYear(2017);
         $skill13->setEndYear(null);
         $skill13->setLevel(6);
-        $skill13->setDisplay(true);
+        $skill13->setPublished(true);
         $skill13->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill13->setUpdatedAt(new \DateTime('2026-05-25 08:09:01'));
         $skill13->setName('Symfony');
@@ -284,7 +284,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill14->setStartYear(2005);
         $skill14->setEndYear(null);
         $skill14->setLevel(9);
-        $skill14->setDisplay(true);
+        $skill14->setPublished(true);
         $skill14->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill14->setUpdatedAt(new \DateTime('2026-05-25 07:38:10'));
         $skill14->setName('PHP');
@@ -303,7 +303,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill15->setStartYear(2018);
         $skill15->setEndYear(2025);
         $skill15->setLevel(6);
-        $skill15->setDisplay(true);
+        $skill15->setPublished(true);
         $skill15->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill15->setUpdatedAt(new \DateTime('2026-05-25 08:09:01'));
         $skill15->setName('Python');
@@ -322,7 +322,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill16->setStartYear(2017);
         $skill16->setEndYear(2022);
         $skill16->setLevel(5);
-        $skill16->setDisplay(true);
+        $skill16->setPublished(true);
         $skill16->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill16->setUpdatedAt(new \DateTime('2026-07-04 18:07:28'));
         $skill16->setName('RabbitMQ');
@@ -341,7 +341,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill17->setStartYear(2010);
         $skill17->setEndYear(2021);
         $skill17->setLevel(6);
-        $skill17->setDisplay(false);
+        $skill17->setPublished(false);
         $skill17->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill17->setUpdatedAt(new \DateTime('2026-05-25 07:36:07'));
         $skill17->setName('Webservices');
@@ -360,7 +360,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill18->setStartYear(2008);
         $skill18->setEndYear(2019);
         $skill18->setLevel(7);
-        $skill18->setDisplay(false);
+        $skill18->setPublished(false);
         $skill18->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill18->setUpdatedAt(new \DateTime('2026-05-25 07:36:07'));
         $skill18->setName('MVC');
@@ -379,7 +379,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill19->setStartYear(2017);
         $skill19->setEndYear(2022);
         $skill19->setLevel(8);
-        $skill19->setDisplay(false);
+        $skill19->setPublished(false);
         $skill19->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill19->setUpdatedAt(new \DateTime('2026-05-25 07:37:20'));
         $skill19->setName('PHPStorm');
@@ -398,7 +398,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill20->setStartYear(2008);
         $skill20->setEndYear(2012);
         $skill20->setLevel(5);
-        $skill20->setDisplay(false);
+        $skill20->setPublished(false);
         $skill20->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill20->setUpdatedAt(new \DateTime('2026-05-25 07:36:07'));
         $skill20->setName('Zend');
@@ -417,7 +417,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill21->setStartYear(2002);
         $skill21->setEndYear(2006);
         $skill21->setLevel(6);
-        $skill21->setDisplay(false);
+        $skill21->setPublished(false);
         $skill21->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill21->setUpdatedAt(new \DateTime('2026-05-25 07:36:07'));
         $skill21->setName('C++');
@@ -436,7 +436,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill22->setStartYear(2004);
         $skill22->setEndYear(null);
         $skill22->setLevel(9);
-        $skill22->setDisplay(true);
+        $skill22->setPublished(true);
         $skill22->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill22->setUpdatedAt(new \DateTime('2026-05-25 08:08:41'));
         $skill22->setName('HTML');
@@ -455,7 +455,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill23->setStartYear(2004);
         $skill23->setEndYear(null);
         $skill23->setLevel(9);
-        $skill23->setDisplay(true);
+        $skill23->setPublished(true);
         $skill23->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill23->setUpdatedAt(new \DateTime('2026-07-04 18:07:23'));
         $skill23->setName('CSS');
@@ -474,7 +474,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill24->setStartYear(2016);
         $skill24->setEndYear(null);
         $skill24->setLevel(7);
-        $skill24->setDisplay(false);
+        $skill24->setPublished(false);
         $skill24->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill24->setUpdatedAt(new \DateTime('2026-05-25 08:08:30'));
         $skill24->setName('Sass');
@@ -493,7 +493,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill25->setStartYear(2015);
         $skill25->setEndYear(null);
         $skill25->setLevel(8);
-        $skill25->setDisplay(true);
+        $skill25->setPublished(true);
         $skill25->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill25->setUpdatedAt(new \DateTime('2026-05-25 08:09:01'));
         $skill25->setName('Twig');
@@ -512,7 +512,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill26->setStartYear(2018);
         $skill26->setEndYear(2022);
         $skill26->setLevel(4);
-        $skill26->setDisplay(false);
+        $skill26->setPublished(false);
         $skill26->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill26->setUpdatedAt(new \DateTime('2026-05-25 08:09:01'));
         $skill26->setName('Webpack');
@@ -531,7 +531,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill27->setStartYear(2015);
         $skill27->setEndYear(2020);
         $skill27->setLevel(6);
-        $skill27->setDisplay(true);
+        $skill27->setPublished(true);
         $skill27->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill27->setUpdatedAt(new \DateTime('2026-05-25 08:09:01'));
         $skill27->setName('jQuery');
@@ -550,7 +550,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill28->setStartYear(2015);
         $skill28->setEndYear(2018);
         $skill28->setLevel(5);
-        $skill28->setDisplay(false);
+        $skill28->setPublished(false);
         $skill28->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill28->setUpdatedAt(new \DateTime('2026-07-04 18:07:28'));
         $skill28->setName('Ajax');
@@ -569,7 +569,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill29->setStartYear(2016);
         $skill29->setEndYear(2021);
         $skill29->setLevel(7);
-        $skill29->setDisplay(false);
+        $skill29->setPublished(false);
         $skill29->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill29->setUpdatedAt(new \DateTime('2026-05-25 07:36:07'));
         $skill29->setName('Materialize');
@@ -588,7 +588,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill30->setStartYear(2015);
         $skill30->setEndYear(2017);
         $skill30->setLevel(6);
-        $skill30->setDisplay(false);
+        $skill30->setPublished(false);
         $skill30->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill30->setUpdatedAt(new \DateTime('2026-05-25 07:37:19'));
         $skill30->setName('Bootstrap');
@@ -607,7 +607,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill31->setStartYear(2015);
         $skill31->setEndYear(null);
         $skill31->setLevel(7);
-        $skill31->setDisplay(false);
+        $skill31->setPublished(false);
         $skill31->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill31->setUpdatedAt(new \DateTime('2026-05-25 07:36:07'));
         $skill31->setName('Responsive');
@@ -626,7 +626,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill32->setStartYear(2006);
         $skill32->setEndYear(2008);
         $skill32->setLevel(8);
-        $skill32->setDisplay(false);
+        $skill32->setPublished(false);
         $skill32->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill32->setUpdatedAt(new \DateTime('2026-05-25 07:36:07'));
         $skill32->setName('xHTML/CSS');
@@ -645,7 +645,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill33->setStartYear(2005);
         $skill33->setEndYear(2017);
         $skill33->setLevel(5);
-        $skill33->setDisplay(false);
+        $skill33->setPublished(false);
         $skill33->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill33->setUpdatedAt(new \DateTime('2026-05-25 07:36:07'));
         $skill33->setName('Apache');
@@ -664,7 +664,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill34->setStartYear(2015);
         $skill34->setEndYear(null);
         $skill34->setLevel(7);
-        $skill34->setDisplay(true);
+        $skill34->setPublished(true);
         $skill34->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill34->setUpdatedAt(new \DateTime('2026-05-25 08:09:01'));
         $skill34->setName('Git');
@@ -683,7 +683,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill35->setStartYear(2015);
         $skill35->setEndYear(null);
         $skill35->setLevel(7);
-        $skill35->setDisplay(true);
+        $skill35->setPublished(true);
         $skill35->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill35->setUpdatedAt(new \DateTime('2026-05-25 08:08:30'));
         $skill35->setName('Composer');
@@ -702,7 +702,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill36->setStartYear(2018);
         $skill36->setEndYear(null);
         $skill36->setLevel(4);
-        $skill36->setDisplay(true);
+        $skill36->setPublished(true);
         $skill36->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill36->setUpdatedAt(new \DateTime('2026-05-25 08:08:41'));
         $skill36->setName('Docker');
@@ -721,7 +721,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill37->setStartYear(2008);
         $skill37->setEndYear(2012);
         $skill37->setLevel(6);
-        $skill37->setDisplay(false);
+        $skill37->setPublished(false);
         $skill37->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill37->setUpdatedAt(new \DateTime('2026-05-25 08:09:01'));
         $skill37->setName('SVN');
@@ -740,7 +740,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill38->setStartYear(2006);
         $skill38->setEndYear(null);
         $skill38->setLevel(8);
-        $skill38->setDisplay(true);
+        $skill38->setPublished(true);
         $skill38->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill38->setUpdatedAt(new \DateTime('2026-07-04 18:07:28'));
         $skill38->setName('MacOS X');
@@ -759,7 +759,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill39->setStartYear(2003);
         $skill39->setEndYear(null);
         $skill39->setLevel(7);
-        $skill39->setDisplay(true);
+        $skill39->setPublished(true);
         $skill39->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill39->setUpdatedAt(new \DateTime('2026-07-04 18:07:28'));
         $skill39->setName('Linux');
@@ -778,7 +778,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill40->setStartYear(1996);
         $skill40->setEndYear(2010);
         $skill40->setLevel(5);
-        $skill40->setDisplay(false);
+        $skill40->setPublished(false);
         $skill40->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill40->setUpdatedAt(new \DateTime('2026-05-25 07:36:07'));
         $skill40->setName('Windows');
@@ -797,7 +797,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill41->setStartYear(2008);
         $skill41->setEndYear(2012);
         $skill41->setLevel(3);
-        $skill41->setDisplay(false);
+        $skill41->setPublished(false);
         $skill41->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill41->setUpdatedAt(new \DateTime('2026-05-25 07:36:07'));
         $skill41->setName('Drupal');
@@ -816,7 +816,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill42->setStartYear(2019);
         $skill42->setEndYear(2022);
         $skill42->setLevel(3);
-        $skill42->setDisplay(true);
+        $skill42->setPublished(true);
         $skill42->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill42->setUpdatedAt(new \DateTime('2026-05-25 07:36:07'));
         $skill42->setName('Kibana');
@@ -835,7 +835,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill43->setStartYear(2019);
         $skill43->setEndYear(2022);
         $skill43->setLevel(4);
-        $skill43->setDisplay(false);
+        $skill43->setPublished(false);
         $skill43->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill43->setUpdatedAt(new \DateTime('2026-05-25 07:36:07'));
         $skill43->setName('Zendesk');
@@ -854,7 +854,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill44->setStartYear(2019);
         $skill44->setEndYear(2022);
         $skill44->setLevel(4);
-        $skill44->setDisplay(true);
+        $skill44->setPublished(true);
         $skill44->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill44->setUpdatedAt(new \DateTime('2026-05-25 07:36:07'));
         $skill44->setName('MailChimp');
@@ -873,7 +873,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill45->setStartYear(2019);
         $skill45->setEndYear(null);
         $skill45->setLevel(5);
-        $skill45->setDisplay(true);
+        $skill45->setPublished(true);
         $skill45->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill45->setUpdatedAt(new \DateTime('2026-05-25 07:36:07'));
         $skill45->setName('Postman');
@@ -892,7 +892,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill46->setStartYear(2018);
         $skill46->setEndYear(null);
         $skill46->setLevel(7);
-        $skill46->setDisplay(false);
+        $skill46->setPublished(false);
         $skill46->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill46->setUpdatedAt(new \DateTime('2026-07-04 18:07:28'));
         $skill46->setName('Slack');
@@ -911,7 +911,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill47->setStartYear(2022);
         $skill47->setEndYear(2024);
         $skill47->setLevel(4);
-        $skill47->setDisplay(false);
+        $skill47->setPublished(false);
         $skill47->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill47->setUpdatedAt(new \DateTime('2026-05-25 07:36:07'));
         $skill47->setName('Teams');
@@ -930,7 +930,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill48->setStartYear(2002);
         $skill48->setEndYear(2006);
         $skill48->setLevel(8);
-        $skill48->setDisplay(false);
+        $skill48->setPublished(false);
         $skill48->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill48->setUpdatedAt(new \DateTime('2026-05-25 07:36:07'));
         $skill48->setName('LaTeX');
@@ -949,7 +949,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill49->setStartYear(2021);
         $skill49->setEndYear(null);
         $skill49->setLevel(6);
-        $skill49->setDisplay(true);
+        $skill49->setPublished(true);
         $skill49->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill49->setUpdatedAt(new \DateTime('2026-05-25 08:09:01'));
         $skill49->setName('Tailwind');
@@ -968,7 +968,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill50->setStartYear(2025);
         $skill50->setEndYear(null);
         $skill50->setLevel(6);
-        $skill50->setDisplay(true);
+        $skill50->setPublished(true);
         $skill50->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill50->setUpdatedAt(new \DateTime('2026-05-25 08:08:30'));
         $skill50->setName('n8n');
@@ -987,7 +987,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill51->setStartYear(2025);
         $skill51->setEndYear(null);
         $skill51->setLevel(6);
-        $skill51->setDisplay(true);
+        $skill51->setPublished(true);
         $skill51->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill51->setUpdatedAt(new \DateTime('2026-05-25 08:09:01'));
         $skill51->setName('NocoDB');
@@ -1006,7 +1006,7 @@ class SkillAutoFixture extends Fixture implements DependentFixtureInterface, Fix
         $skill52->setStartYear(2024);
         $skill52->setEndYear(null);
         $skill52->setLevel(7);
-        $skill52->setDisplay(true);
+        $skill52->setPublished(true);
         $skill52->setCreatedAt(new \DateTime('2026-05-23 18:10:55'));
         $skill52->setUpdatedAt(new \DateTime('2026-05-25 08:09:01'));
         $skill52->setName('Nextcloud');

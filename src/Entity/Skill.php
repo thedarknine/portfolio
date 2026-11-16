@@ -13,6 +13,7 @@ namespace App\Entity;
 use App\Entity\Interface\SortableEntityInterface;
 use App\Entity\Traits\LogoableTrait;
 use App\Entity\Traits\NameableTrait;
+use App\Entity\Traits\PublishableTrait;
 use App\Entity\Traits\SlugableTrait;
 use App\Entity\Traits\SortableTrait;
 use App\Entity\Traits\TimeStampableTrait;
@@ -31,6 +32,7 @@ class Skill implements SortableEntityInterface
 {
     use TimeStampableTrait;
     use NameableTrait;
+    use PublishableTrait;
     use SlugableTrait;
     use LogoableTrait;
     use SortableTrait;
@@ -52,9 +54,6 @@ class Skill implements SortableEntityInterface
     #[ORM\Column]
     #[Assert\Range(min: 0, max: 100, notInRangeMessage: 'Level must be between {{ min }} and {{ max }}.')]
     private ?int $level = null;
-
-    #[ORM\Column]
-    private bool $display = false;
 
     // Positions are counted per skill type, not across all skills
     #[Gedmo\SortableGroup]
@@ -150,18 +149,6 @@ class Skill implements SortableEntityInterface
         if ($this->experiences->removeElement($experience)) {
             $experience->removeSkill($this);
         }
-
-        return $this;
-    }
-
-    public function isDisplay(): bool
-    {
-        return $this->display;
-    }
-
-    public function setDisplay(bool $display): static
-    {
-        $this->display = $display;
 
         return $this;
     }

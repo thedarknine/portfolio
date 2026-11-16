@@ -152,10 +152,10 @@ class GenerateFixturesCommandTest extends KernelTestCase
      */
     public function testExecuteGeneratesManyToManyRelations(): void
     {
-        $type = new SkillType()->setName('Back')->setSlug('back')->setLogo('back.png')->setDeleted(false);
+        $type = new SkillType()->setName('Back')->setSlug('back')->setLogo('back.png')->setPublished(true);
         $this->entityManager->persist($type);
 
-        $skill = new Skill()->setName('Symfony')->setSlug('symfony')->setLogo('symfony.png')->setPosition(1)->setSkillType($type)->setStartYear(2020)->setLevel(5)->setDisplay(true);
+        $skill = new Skill()->setName('Symfony')->setSlug('symfony')->setLogo('symfony.png')->setPosition(1)->setSkillType($type)->setStartYear(2020)->setLevel(5)->setPublished(true);
         $this->entityManager->persist($skill);
 
         $company = new Company()->setName('Atelier Clay')->setSlug('atelier-clay')->setLogo('atelier-clay.png')->setCity('Orléans')->setDepartment(45);

@@ -36,7 +36,8 @@ class SkillTypeValidationTest extends KernelTestCase
             ->setName('Développement Back-End')
             ->setSlug('developpement-back-end')
             ->setDescription('Compétences liées aux architectures serveurs et API.')
-            ->setDeleted(false)
+            ->setLogo('developpement-back-end.png')
+            ->setPublished(true)
             ->setPosition(1);
 
         $errors = $this->validator->validate($skillType);
@@ -45,7 +46,8 @@ class SkillTypeValidationTest extends KernelTestCase
         $this->assertSame('Développement Back-End', $skillType->getName());
         $this->assertSame('developpement-back-end', $skillType->getSlug());
         $this->assertSame('Compétences liées aux architectures serveurs et API.', $skillType->getDescription());
-        $this->assertFalse($skillType->isDeleted());
+        $this->assertSame('developpement-back-end.png', $skillType->getLogo());
+        $this->assertTrue($skillType->isPublished());
         $this->assertSame(1, $skillType->getPosition());
     }
 
@@ -75,6 +77,7 @@ class SkillTypeValidationTest extends KernelTestCase
         $skillType = new SkillType()
             ->setName('Design UX/UI')
             ->setSlug('design-ux-ui')
+            ->setLogo('design-ux-ui.png')
             ->setPosition(-2);
 
         $errors = $this->validator->validate($skillType);

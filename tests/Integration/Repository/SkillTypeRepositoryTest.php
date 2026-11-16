@@ -39,9 +39,9 @@ class SkillTypeRepositoryTest extends KernelTestCase
     }
 
     /**
-     * Test that getSkillTypes filters deleted items and orders by position.
+     * Test that getSkillTypes filters unpublished items and orders by position.
      */
-    public function testGetSkillTypesFiltersDeletedAndOrdersByPosition(): void
+    public function testGetSkillTypesFiltersUnpublishedAndOrdersByPosition(): void
     {
         // 1. Insert valid types in random position order
         $type2 = new SkillType()
@@ -49,32 +49,32 @@ class SkillTypeRepositoryTest extends KernelTestCase
             ->setSlug('front-end')
             ->setLogo('front-end.png')
             ->setPosition(2)
-            ->setDeleted(false);
+            ->setPublished(true);
         $type1 = new SkillType()
             ->setName('Back-end')
             ->setSlug('back-end')
             ->setLogo('back-end.png')
             ->setPosition(1)
-            ->setDeleted(false);
+            ->setPublished(true);
 
-        // 2. Insert a type marked as deleted (it should not be returned)
-        $typeDeleted = new SkillType()
+        // 2. Insert a type marked as not published (it should not be returned)
+        $typeUnpublished = new SkillType()
             ->setName('Ancien truc')
             ->setSlug('ancien-truc')
             ->setLogo('ancien-truc.png')
             ->setPosition(0)
-            ->setDeleted(true);
+            ->setPublished(false);
 
         $this->entityManager->persist($type2);
         $this->entityManager->persist($type1);
-        $this->entityManager->persist($typeDeleted);
+        $this->entityManager->persist($typeUnpublished);
         $this->entityManager->flush();
 
         // 3. Call the method
         $results = $this->skillTypeRepository->getSkillTypes();
 
         // 4. Assertions
-        // Only 2 results expected (the deleted one should be filtered)
+        // Only 2 results expected (the unpublished one should be filtered)
         $this->assertCount(2, $results);
 
         // Check ASC order (Back-end [pos 1] -> Front-end [pos 2])

@@ -48,7 +48,7 @@ class SkillRepositoryTest extends KernelTestCase
             ->setName('Back-end')
             ->setSlug('back-end')
             ->setLogo('back-end.png')
-            ->setDeleted(false);
+            ->setPublished(true);
         $this->entityManager->persist($type);
 
         $skill2 = new Skill()
@@ -59,7 +59,7 @@ class SkillRepositoryTest extends KernelTestCase
             ->setPosition(2)
             ->setSkillType($type)
             ->setLevel(75)
-            ->setDisplay(true);
+            ->setPublished(true);
         $skill1 = new Skill()
             ->setName('Symfony')
             ->setSlug('symfony')
@@ -68,7 +68,7 @@ class SkillRepositoryTest extends KernelTestCase
             ->setPosition(1)
             ->setSkillType($type)
             ->setLevel(85)
-            ->setDisplay(true);
+            ->setPublished(true);
 
         $this->entityManager->persist($skill2);
         $this->entityManager->persist($skill1);
@@ -82,7 +82,7 @@ class SkillRepositoryTest extends KernelTestCase
     }
 
     /**
-     * Test that getSkillsByType filters by ID and excludes deleted types.
+     * Test that getSkillsByType filters by ID and excludes unpublished types.
      */
     public function testGetSkillsByTypeFiltersCorrectly(): void
     {
@@ -90,20 +90,20 @@ class SkillRepositoryTest extends KernelTestCase
             ->setName('Front-end')
             ->setSlug('front-end')
             ->setLogo('front-end.png')
-            ->setDeleted(false);
-        $typeDeleted = new SkillType()
+            ->setPublished(true);
+        $typeUnpublished = new SkillType()
             ->setName('Design')
             ->setSlug('design')
             ->setLogo('design.png')
-            ->setDeleted(true);
+            ->setPublished(false);
         $typeAutre = new SkillType()
             ->setName('DevOps')
             ->setSlug('devops')
             ->setLogo('devops.png')
-            ->setDeleted(false);
+            ->setPublished(true);
 
         $this->entityManager->persist($typeValid);
-        $this->entityManager->persist($typeDeleted);
+        $this->entityManager->persist($typeUnpublished);
         $this->entityManager->persist($typeAutre);
 
         $skillValid = new Skill()
@@ -114,16 +114,16 @@ class SkillRepositoryTest extends KernelTestCase
             ->setPosition(1)
             ->setSkillType($typeValid)
             ->setLevel(80)
-            ->setDisplay(true);
-        $skillInDeletedType = new Skill()
+            ->setPublished(true);
+        $skillInUnpublishedType = new Skill()
             ->setName('Photoshop')
             ->setSlug('photoshop')
             ->setLogo('photoshop.png')
             ->setStartYear(2020)
             ->setPosition(1)
-            ->setSkillType($typeDeleted)
+            ->setSkillType($typeUnpublished)
             ->setLevel(70)
-            ->setDisplay(true);
+            ->setPublished(true);
         $skillAutreType = new Skill()
             ->setName('Docker')
             ->setSlug('docker')
@@ -132,10 +132,10 @@ class SkillRepositoryTest extends KernelTestCase
             ->setPosition(1)
             ->setSkillType($typeAutre)
             ->setLevel(60)
-            ->setDisplay(true);
+            ->setPublished(true);
 
         $this->entityManager->persist($skillValid);
-        $this->entityManager->persist($skillInDeletedType);
+        $this->entityManager->persist($skillInUnpublishedType);
         $this->entityManager->persist($skillAutreType);
         $this->entityManager->flush();
 
@@ -147,7 +147,7 @@ class SkillRepositoryTest extends KernelTestCase
     }
 
     /**
-     * Test that getSkillsOrderByType filters by display/deleted
+     * Test that getSkillsOrderByType filters by display/unpublished
      * and structures the array by type slug.
      */
     public function testGetSkillsOrderByTypeStructuresArrayCorrectly(): void
@@ -156,12 +156,12 @@ class SkillRepositoryTest extends KernelTestCase
             ->setName('Back-end')
             ->setSlug('back-end')
             ->setLogo('back-end.png')
-            ->setDeleted(false);
+            ->setPublished(true);
         $typeFront = new SkillType()
             ->setName('Front-end')
             ->setSlug('front-end')
             ->setLogo('front-end.png')
-            ->setDeleted(false);
+            ->setPublished(true);
         $this->entityManager->persist($typeBack);
         $this->entityManager->persist($typeFront);
 
@@ -174,7 +174,7 @@ class SkillRepositoryTest extends KernelTestCase
             ->setPosition(1)
             ->setSkillType($typeBack)
             ->setLevel(85)
-            ->setDisplay(true);
+            ->setPublished(true);
         $tailwind = new Skill()
             ->setName('Tailwind v4')
             ->setSlug('tailwind-v4')
@@ -183,7 +183,7 @@ class SkillRepositoryTest extends KernelTestCase
             ->setPosition(1)
             ->setSkillType($typeFront)
             ->setLevel(90)
-            ->setDisplay(true);
+            ->setPublished(true);
 
         // Hidden skill (display = false -> should not appear)
         $hiddenSkill = new Skill()
@@ -194,7 +194,7 @@ class SkillRepositoryTest extends KernelTestCase
             ->setPosition(2)
             ->setSkillType($typeBack)
             ->setLevel(50)
-            ->setDisplay(false);
+            ->setPublished(false);
 
         $this->entityManager->persist($symfony);
         $this->entityManager->persist($tailwind);
