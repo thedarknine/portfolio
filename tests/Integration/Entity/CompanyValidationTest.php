@@ -35,7 +35,8 @@ class CompanyValidationTest extends KernelTestCase
             ->setSlug('mon-entreprise-retro')
             ->setCity('Orléans')
             ->setDepartment(45)
-            ->setUrl('https://carolinenoyer.fr');
+            ->setUrl('https://carolinenoyer.fr')
+            ->setLogo('mon-entreprise-retro.png');
 
         $errors = $this->validator->validate($company);
         $this->assertCount(0, $errors);
@@ -45,6 +46,7 @@ class CompanyValidationTest extends KernelTestCase
         $this->assertSame('Orléans', $company->getCity());
         $this->assertSame(45, $company->getDepartment());
         $this->assertSame('https://carolinenoyer.fr', $company->getUrl());
+        $this->assertSame('mon-entreprise-retro.png', $company->getLogo());
     }
 
     /**
@@ -57,7 +59,8 @@ class CompanyValidationTest extends KernelTestCase
             ->setName('Ma Super Entreprise')
             ->setSlug('ma-super-entreprise')
             ->setCity('')
-            ->setDepartment(45);
+            ->setDepartment(45)
+            ->setLogo('ma-super-entreprise.png');
 
         $errors = $this->validator->validate($company);
         $this->assertGreaterThan(0, count($errors));
@@ -68,7 +71,8 @@ class CompanyValidationTest extends KernelTestCase
             ->setName('Ma Super Entreprise')
             ->setSlug('ma-super-entreprise')
             ->setCity(str_repeat('X', 101))
-            ->setDepartment(45);
+            ->setDepartment(45)
+            ->setLogo('ma-super-entreprise.png');
 
         $errorsLong = $this->validator->validate($companyLong);
         $this->assertGreaterThan(0, count($errorsLong));
@@ -85,7 +89,8 @@ class CompanyValidationTest extends KernelTestCase
             ->setName('Ma Super Entreprise')
             ->setSlug('ma-super-entreprise')
             ->setCity('Paris')
-            ->setDepartment(9999);
+            ->setDepartment(9999)
+            ->setLogo('ma-super-entreprise.png');
 
         $errors = $this->validator->validate($company);
 
@@ -97,7 +102,8 @@ class CompanyValidationTest extends KernelTestCase
             ->setName('Ma Super Entreprise')
             ->setSlug('ma-super-entreprise')
             ->setCity('Paris')
-            ->setDepartment(-5);
+            ->setDepartment(-5)
+            ->setLogo('ma-super-entreprise.png');
 
         $errorsNeg = $this->validator->validate($companyNeg);
         $this->assertGreaterThan(0, count($errorsNeg));
@@ -111,7 +117,8 @@ class CompanyValidationTest extends KernelTestCase
         $company = new Company()
             ->setCity('Lyon')
             ->setDepartment(69)
-            ->setUrl('pas-une-url-valide');
+            ->setUrl('pas-une-url-valide')
+            ->setLogo('ma-super-entreprise.png');
 
         $errors = $this->validator->validate($company);
 

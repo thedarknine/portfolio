@@ -48,7 +48,8 @@ class EducationValidationTest extends KernelTestCase
                     ->setName('Université de Paris')
                     ->setSlug('universite-de-paris')
                     ->setCity('Paris')
-                    ->setDepartment(75),
+                    ->setDepartment(75)
+                    ->setLogo('universite-de-paris.png'),
             )
             ->setType($defaultType);
 
@@ -171,7 +172,8 @@ class EducationValidationTest extends KernelTestCase
                     ->setName('The Design Crew')
                     ->setSlug('the-design-crew')
                     ->setCity('Paris')
-                    ->setDepartment(75),
+                    ->setDepartment(75)
+                    ->setLogo('the-design-crew.png'),
             )
             ->setType(EducationType::cases()[0]);
     }

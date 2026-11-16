@@ -11,10 +11,12 @@
 namespace App\Entity\Traits;
 
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 trait LogoableTrait
 {
     #[ORM\Column(length: 100)]
+    #[Assert\NotBlank]
     private ?string $logo = null;
 
     public function getLogo(): ?string

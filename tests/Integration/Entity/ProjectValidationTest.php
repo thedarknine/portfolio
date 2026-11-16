@@ -41,6 +41,7 @@ class ProjectValidationTest extends KernelTestCase
             ->setYear(2026)
             ->setDescription('Construction d’une borne d’arcade de A à Z.')
             ->setCategory('Hobby / Tech')
+            ->setLogo('borne-arcade-retro.png')
             // ->setScreenshots('arcade_v1.png')
             // ->setTags('Raspberry, PHP, Retro')
         ;
@@ -54,6 +55,7 @@ class ProjectValidationTest extends KernelTestCase
         $this->assertSame('Construction d’une borne d’arcade de A à Z.', $project->getDescription());
         // $this->assertSame('arcade_v1.png', $project->getScreenshots());
         $this->assertSame('Hobby / Tech', $project->getCategory());
+        $this->assertSame('borne-arcade-retro.png', $project->getLogo());
         // $this->assertSame('Raspberry, PHP, Retro', $project->getTags());
     }
 
@@ -68,7 +70,8 @@ class ProjectValidationTest extends KernelTestCase
             ->setPeriod('')
             ->setYear(2026)
             ->setDescription('')
-            ->setCategory('Dev');
+            ->setCategory('Dev')
+            ->setLogo('projet-vide.png');
 
         $errors = $this->validator->validate($project);
 
@@ -90,7 +93,8 @@ class ProjectValidationTest extends KernelTestCase
             ->setPeriod('Saison 1')
             ->setYear(2026)
             ->setDescription('Une description standard.')
-            ->setCategory(str_repeat('X', 256));
+            ->setCategory(str_repeat('X', 256))
+            ->setLogo('projet-test.png');
 
         $errors = $this->validator->validate($project);
 

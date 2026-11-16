@@ -36,7 +36,8 @@ class SchoolValidationTest extends KernelTestCase
             ->setName('Université d’Orléans')
             ->setSlug('universite-d-orleans')
             ->setCity('Orléans')
-            ->setDepartment(45);
+            ->setDepartment(45)
+            ->setLogo('universite-d-orleans.png');
 
         $errors = $this->validator->validate($school);
         $this->assertCount(0, $errors);
@@ -45,6 +46,7 @@ class SchoolValidationTest extends KernelTestCase
         $this->assertSame('universite-d-orleans', $school->getSlug());
         $this->assertSame('Orléans', $school->getCity());
         $this->assertSame(45, $school->getDepartment());
+        $this->assertSame('universite-d-orleans.png', $school->getLogo());
     }
 
     /**
@@ -74,7 +76,8 @@ class SchoolValidationTest extends KernelTestCase
             ->setName('École Test')
             ->setSlug('ecole-test')
             ->setCity('')
-            ->setDepartment(45);
+            ->setDepartment(45)
+            ->setLogo('ecole-test.png');
 
         $errors = $this->validator->validate($school);
         $this->assertGreaterThan(0, count($errors));
@@ -90,7 +93,8 @@ class SchoolValidationTest extends KernelTestCase
             ->setName('École Test')
             ->setSlug('ecole-test')
             ->setCity('Paris')
-            ->setDepartment(999);
+            ->setDepartment(999)
+            ->setLogo('ecole-test.png');
 
         $errors = $this->validator->validate($school);
         $this->assertGreaterThan(0, count($errors));
