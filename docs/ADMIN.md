@@ -9,6 +9,7 @@ decision once it is made.
 - [Theme](#theme)
 - [Notifications](#notifications)
 - [Custom pages](#custom-pages)
+- [Entity conventions](#entity-conventions)
 - [Adding a CRUD](#adding-a-crud)
 
 ## EasyAdmin
@@ -91,6 +92,20 @@ A page of the admin that is not a CRUD page (the dashboard, the 2FA page):
 The dashboard itself is rendered by `DashboardController::index()`, which returns
 `$this->render('admin/dashboard.html.twig')` instead of the default welcome page.
 
+## Entity conventions
+
+Decisions that shape the fields of every CRUD:
+
+- **One visibility concept: `PublishableTrait`.** An entity shown or hidden on the site uses the `published` flag
+  (`isPublished()` / `setPublished()`), and the site only queries published rows. `Skill::$display` and
+  `SkillType::$deleted` were replaced by it (migration `Version20261116184447`, which renames `display` and inverts
+  `deleted`). Booleans that only change the layout (`inHeader`, `inHero`, `fullWidth`) are not visibility flags.
+- **No soft delete.** What has to go is really deleted, instead of being flagged as archived.
+- **New entities are unpublished by default** (`published` defaults to `false`): a CRUD of a publishable entity must
+  show the `published` field, otherwise an entity created in the admin can never appear on the site.
+- **A logo is required.** `LogoableTrait::$logo` is a non-nullable column with `#[Assert\NotBlank]`, so a missing
+  logo shows a form error instead of a database error. It is a file name under `public/images/<folder>/`.
+
 ## Adding a CRUD
 
 The first CRUD controllers (arcade categories, creation types) set the pattern. There is no shared base class for
@@ -136,4 +151,3 @@ Each CRUD test checks three things:
   (`ArcadeType[name]`), submit, assert the redirect and find the entity in the database.
 
 The helpers are listed in `.claude/skills/easyadmin/references/api.md` (`Test\Trait\*` sections).
-
