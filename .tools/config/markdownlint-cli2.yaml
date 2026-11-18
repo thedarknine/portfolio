@@ -17,3 +17,4 @@ ignores:
   - "vendor"
   - "node_modules"
   - ".pnpm-store"
+  - ".claude/skills/easyadmin"
