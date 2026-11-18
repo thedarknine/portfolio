@@ -17,7 +17,7 @@ description: >-
 license: MIT
 metadata:
   author: EasyCorp
-  easyadmin-version: '5.10.1'
+  easyadmin-version: '5.10.2'
   installed-by: 'easyadmin:ai:install'
 ---
 
@@ -99,7 +99,7 @@ The `doc/` paths below are relative to `vendor/easycorp/easyadmin-bundle/`.
 The same pages are online at `https://symfony.com/bundles/EasyAdminBundle/current/<page>.html`.
 
 | Task | Read |
-| --- | --- |
+|---|---|
 | Dashboard, main menu, user menu, locales, dark mode | `doc/dashboards.rst` |
 | CRUD options: labels, sorting, search, pagination, URLs | `doc/crud.rst` |
 | Which field class to use, form layout (tabs, fieldsets, columns), custom fields | `doc/fields.rst` |
@@ -152,8 +152,7 @@ The same pages are online at `https://symfony.com/bundles/EasyAdminBundle/curren
   (overrides may keep `: object`),
   `persistEntity(EntityManagerInterface $entityManager, object $entityInstance): void`,
   `updateEntity(...)`, `deleteEntity(...)`, and
-  `createIndexQueryBuilder(SearchDto $searchDto, EntityDto $entityDto, FieldCollection $fields,
-  FilterCollection $filters): QueryBuilder`.
+  `createIndexQueryBuilder(SearchDto $searchDto, EntityDto $entityDto, FieldCollection $fields, FilterCollection $filters): QueryBuilder`.
 - In `createIndexQueryBuilder()`, call `parent::createIndexQueryBuilder(...)`
   and use the literal root alias `entity` (`->andWhere('entity.owner = :user')`).
   Global Doctrine filters hide rows silently.
@@ -325,9 +324,8 @@ The same pages are online at `https://symfony.com/bundles/EasyAdminBundle/curren
 - Backend CSS lives in cascade layers (`vendor`, `ea`, `ea-overrides`), so
   unlayered custom CSS wins without `!important`. Override design tokens on
   `:root, .ea-dark-scheme`, not only on `:root`.
-- Custom pages extend `@EasyAdmin/page/content.html.twig`, not `@EasyAdmin/layout.html.twig`: only the
-  former styles the HTML of the `main` block (headings, lists, tables, blue links). Elsewhere, add the
-  `ea-prose` class (`ea-not-prose` opts out).
+- Custom pages extend `@EasyAdmin/page/content.html.twig`, not `@EasyAdmin/layout.html.twig`: only the former styles the
+  HTML of the `main` block (headings, lists, tables, blue links). Elsewhere, add the `ea-prose` class (`ea-not-prose` opts out).
   Don't write CSS for those elements: unlayered CSS beats these styles.
 - Use the shipped Twig components in custom templates instead of raw
   Bootstrap markup (`<twig:ea:Button>`, `<twig:ea:Badge>`, `<twig:ea:Alert>`,

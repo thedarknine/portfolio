@@ -19,7 +19,7 @@ When in doubt, search `references/api.md`.
 ## Menu
 
 | Wrong | Use |
-| --- | --- |
+|---|---|
 | `MenuItem::linkToCrud('Products', 'fa fa-box', Product::class)` | `MenuItem::linkTo(ProductCrudController::class, 'Products', 'fa fa-box')` |
 | `MenuItem::linkTo('Products', 'fa fa-box', ProductCrudController::class)` (label first) | Controller class first, then label, then icon |
 | `MenuItem::linkToRoute('app_reports')` (route first) | `MenuItem::linkToRoute('Reports', 'fa fa-chart-bar', 'app_reports')`: label, icon, route, parameters |
@@ -31,7 +31,7 @@ When in doubt, search `references/api.md`.
 ## Fields
 
 | Wrong | Use |
-| --- | --- |
+|---|---|
 | `->hideOnForms()`, `->onlyOnForm()` | `->hideOnForm()` (singular), `->onlyOnForms()` (plural) |
 | `->hideOnAll()`, `->showOnIndex()`, `->showOnForm()` | Ten methods only: `hideOnIndex`, `hideOnDetail`, `hideOnForm`, `hideWhenCreating`, `hideWhenUpdating`, `onlyOnIndex`, `onlyOnDetail`, `onlyOnForms`, `onlyWhenCreating`, `onlyWhenUpdating` |
 | `->onlyOnIndex()` to also show a field on detail | `->hideOnForm()` (`onlyOn*` replaces the whole page list) |
@@ -59,7 +59,7 @@ When in doubt, search `references/api.md`.
 ## Actions and routes
 
 | Wrong | Use |
-| --- | --- |
+|---|---|
 | `Action::new('publish')->setPermission('ROLE_EDITOR')` | `$actions->setPermission('publish', 'ROLE_EDITOR')` |
 | `->displayAsLink()`, `->displayAsButton()`, `->displayAsForm()` | `->renderAsLink()`, `->renderAsButton()`, `->renderAsForm()` |
 | `->setCssClass('btn btn-primary')` to color a button | `->asPrimaryAction()`, `->asSuccessAction()`, `->asDangerAction()`, ...; `setCssClass()` removes the default classes |
@@ -77,7 +77,7 @@ When in doubt, search `references/api.md`.
 ## Filters
 
 | Wrong | Use |
-| --- | --- |
+|---|---|
 | `$filters->add(TextFilter::new('name')->setCanSelectMultiple())` | `->canSelectMultiple()` (no `set` prefix; not on `TextFilter`) |
 | `ChoiceFilter::new('status', choices: [...])` | `ChoiceFilter::new('status')->setChoices(['Draft' => 'draft'])` |
 | `EntityFilter::new('category')->setAutocomplete()` | `->autocomplete()` |
@@ -87,7 +87,7 @@ When in doubt, search `references/api.md`.
 ## URL generation
 
 | Wrong | Use |
-| --- | --- |
+|---|---|
 | `$adminUrlGenerator->setId($id)` with the interface type | `->setEntityId($id)` (`setId()` is not on `AdminUrlGeneratorInterface`) |
 | `->setController(ProductCrudController::class)->generateUrl()` expecting the current action | With a controller and no action the URL points to `index` |
 | `->setReferrer(...)`, `$context->getReferrer()` | Removed; redirect to a generated admin URL or read the `Referer` header |
@@ -97,7 +97,7 @@ When in doubt, search `references/api.md`.
 ## Twig
 
 | Wrong | Use |
-| --- | --- |
+|---|---|
 | `{{ ea.dashboardTitle }}`, `{% if ea.crud %}` | `{{ ea().dashboardTitle }}`, `{% if ea() and ea().crud %}` |
 | `<button class="btn btn-primary">` inside admin templates | `<twig:ea:Button>` and the other `<twig:ea:*>` components (props in `doc/components.rst`) |
 | `<twig:ea:Button variant="primary">`, `isInvisible` | `<twig:ea:Button color="primary">`; `variant` is the style (`solid`, `outline`, `light`, `ghost`, `link`), `variant="ghost"` replaces `isInvisible` |
@@ -106,7 +106,7 @@ When in doubt, search `references/api.md`.
 ## Tests
 
 | Wrong | Use |
-| --- | --- |
+|---|---|
 | `public function getControllerFqcn()` | `protected function getControllerFqcn(): string` (also `getDashboardFqcn()`) |
 | `self::createClient()` in `setUp()` | `parent::setUp()` already created `$this->client` |
 | `$this->assertIndexEntityActionExists('publish')` | `$this->assertIndexEntityActionExists('publish', $entityId)` |
@@ -116,7 +116,7 @@ When in doubt, search `references/api.md`.
 ## Assets
 
 | Wrong | Use |
-| --- | --- |
+|---|---|
 | `Asset::new('app.js')->hideOnIndex()` | `->ignoreOnIndex()`, `->ignoreOnDetail()`, `->ignoreOnForm()`, `->onlyOnIndex()`, ...: assets use `ignoreOn*`, fields use `hideOn*` |
 | `$assets->addJs('build/admin.js')` | `->addJsFile('build/admin.js')`, `->addCssFile()`, `->addWebpackEncoreEntry()`, `->addAssetMapperEntry()` |
 
@@ -126,7 +126,7 @@ Other EasyAdmin 4 names, besides the ones in the tables above. The details
 are in `vendor/easycorp/easyadmin-bundle/UPGRADE.md`.
 
 | EasyAdmin 4 | EasyAdmin 5 |
-| --- | --- |
+|---|---|
 | `#[Route('/admin', name: 'admin')]` on the dashboard `index()` | `#[AdminDashboard(routePath: '/admin', routeName: 'admin')]` on the class |
 | URLs with `?crudAction=...&crudControllerFqcn=...` | Pretty URLs from `config/routes/easyadmin.yaml`, always |
 | `$batchActionDto->getReferrerUrl()` | Removed; redirect to a generated admin URL or read the `Referer` header |

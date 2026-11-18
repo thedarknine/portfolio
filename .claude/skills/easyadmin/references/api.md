@@ -115,19 +115,19 @@ each class declares itself. A `self` return type means the call is chainable.
 
 ## Attribute\AdminDashboard
 
-```php
+```
 __construct(?string $routePath = null, ?string $routeName = null, array $routeOptions = [], ?array $routes = null, ?array $allowedControllers = null, ?array $deniedControllers = null)
 ```
 
 ## Attribute\AdminRoute
 
-```php
+```
 __construct(?string $path = null, ?string $name = null, array $options = [], array|false|null $allowedDashboards = false, array|false|null $deniedDashboards = false)
 ```
 
 ## Config\Action
 
-```php
+```
 const BATCH_DELETE = 'batchDelete'
 const DELETE = 'delete'
 const DETAIL = 'detail'
@@ -172,7 +172,7 @@ setTranslationParameters(array $parameters): self
 
 ## Config\ActionGroup
 
-```php
+```
 const TYPE_ENTITY = 'entity'
 const TYPE_GLOBAL = 'global'
 
@@ -202,7 +202,7 @@ setTemplatePath(string $templatePath): self
 
 ## Config\Actions
 
-```php
+```
 static new(): self
 
 add(string $pageName, Action|ActionGroup|string $actionNameOrObject): self
@@ -220,7 +220,7 @@ update(string $pageName, string $actionName, callable $callable): self
 
 ## Config\Asset
 
-```php
+```
 static fromEasyAdminAssetPackage(string $value): self
 static new(string $value): self
 
@@ -249,7 +249,7 @@ webpackPackageName(?string $packageName = null): self
 
 ## Config\Assets
 
-```php
+```
 static new(): self
 
 addAssetMapperEntry(Asset|string ...$entryNameOrAsset): self
@@ -265,7 +265,7 @@ useCustomIconSet(string $defaultIconPrefix = ''): self
 
 ## Config\Crud
 
-```php
+```
 const ACTION_NAMES = ['autocomplete', 'batchDelete', 'delete', 'detail', 'edit', 'index', 'new']
 const LAYOUT_CONTENT_DEFAULT = 'normal'
 const LAYOUT_CONTENT_FULL = 'full'
@@ -319,7 +319,7 @@ showEntityActionsInlined(bool $showInlined = true): self
 
 ## Config\Dashboard
 
-```php
+```
 static new(): self
 
 disableDarkMode(bool $disableDarkMode = true): self
@@ -339,7 +339,7 @@ useEntityTranslations(bool $useEntityTranslations = true): self
 
 ## Config\Filters
 
-```php
+```
 static new(): self
 
 add(FilterInterface|string $propertyNameOrFilter): self
@@ -348,7 +348,7 @@ getAsDto(): FilterConfigDto
 
 ## Config\KeyValueStore
 
-```php
+```
 static new(array $keyValuePairs = [], ?string $delimiter = '.'): self
 
 all(): array
@@ -363,7 +363,7 @@ setIfNotSet(string $key, mixed $value): void
 
 ## Config\Locale
 
-```php
+```
 static new(string $locale, ?string $label = null, ?string $icon = null): self
 
 getAsDto(): LocaleDto
@@ -371,7 +371,7 @@ getAsDto(): LocaleDto
 
 ## Config\MenuItem
 
-```php
+```
 static linkTo(string $controllerFqcn, TranslatableInterface|string|null $label = null, ?string $icon = null): ControllerMenuItem
 static linkToDashboard(TranslatableInterface|string $label, ?string $icon = null): DashboardMenuItem
 static linkToExitImpersonation(TranslatableInterface|string $label, ?string $icon = null): ExitImpersonationMenuItem
@@ -384,7 +384,7 @@ static subMenu(TranslatableInterface|string $label, ?string $icon = null): SubMe
 
 ## Config\Menu\ControllerMenuItem
 
-```php
+```
 setAction(string $actionName): self
 setDefaultSort(array $sortFieldsAndOrder): self
 setEntityId(AbstractUid|int|string $entityId): self
@@ -395,7 +395,7 @@ Also accepts every MenuItemTrait method (see [Config\Menu\MenuItemTrait](#config
 
 ## Config\Menu\CrudMenuItem
 
-```php
+```
 setAction(string $actionName): self
 setController(string $controllerFqcn): self
 setDefaultSort(array $sortFieldsAndOrder): self
@@ -419,7 +419,7 @@ Also accepts every MenuItemTrait method (see [Config\Menu\MenuItemTrait](#config
 
 ## Config\Menu\MenuItemTrait
 
-```php
+```
 getAsDto(): MenuItemDto
 setBadge(Stringable|bool|float|int|string|null $content, string $style = 'secondary', array $htmlAttributes = []): self
 setCssClass(string $cssClass): self
@@ -440,7 +440,7 @@ Also accepts every MenuItemTrait method (see [Config\Menu\MenuItemTrait](#config
 
 ## Config\Menu\SubMenuItem
 
-```php
+```
 getAsDto(): MenuItemDto
 keepOpen(bool $keepOpen = true): self
 setSubItems(array $subItems): self
@@ -454,7 +454,7 @@ Also accepts every MenuItemTrait method (see [Config\Menu\MenuItemTrait](#config
 
 ## Config\Option\CacheKey
 
-```php
+```
 const CRUD_FQCN_TO_ENTITY_FQCN = 'easyadmin.crud.controller_fqcn_to_entity_fqcn'
 const DASHBOARD_FQCN_TO_ROUTE = 'easyadmin.routes.controller_fqcn_to_dashboard_route'
 const ROUTE_ATTRIBUTES_TO_NAME = 'easyadmin.routes.fqcn_to_route'
@@ -463,14 +463,14 @@ const ROUTE_NAME_TO_ATTRIBUTES = 'easyadmin.routes.route_to_fqcn'
 
 ## Config\Option\ClickTrigger
 
-```php
+```
 const DOUBLE = 'double'
 const SINGLE = 'single'
 ```
 
 ## Config\Option\ColorScheme
 
-```php
+```
 const AUTO = 'auto'
 const DARK = 'dark'
 const LIGHT = 'light'
@@ -478,7 +478,7 @@ const LIGHT = 'light'
 
 ## Config\Option\EA
 
-```php
+```
 const BATCH_ACTION_CSRF_TOKEN = 'batchActionCsrfToken'
 const BATCH_ACTION_ENTITY_IDS = 'batchActionEntityIds'
 const BATCH_ACTION_NAME = 'batchActionName'
@@ -501,7 +501,7 @@ const SORT = 'sort'
 
 ## Config\Option\Font
 
-```php
+```
 const AtkinsonHyperlegibleNext = …
 const IbmPlexSans = …
 const Inter = …
@@ -512,7 +512,7 @@ const System = …
 
 ## Config\Option\FontFeature
 
-```php
+```
 const NoContextualAlternates = …
 const NoLigatures = …
 const SlashedZero = …
@@ -521,7 +521,7 @@ const TabularNumbers = …
 
 ## Config\Option\GrayScale
 
-```php
+```
 const GRAY = 'gray'
 const MAUVE = 'mauve'
 const MIST = 'mist'
@@ -535,7 +535,7 @@ const ZINC = 'zinc'
 
 ## Config\Option\IconSet
 
-```php
+```
 const Custom = 'custom'
 const FontAwesome = 'fontAwesome'
 const Internal = 'internal'
@@ -543,7 +543,7 @@ const Internal = 'internal'
 
 ## Config\Option\ReplacedFileBehavior
 
-```php
+```
 const DELETE = 'delete'
 const KEEP = 'keep'
 const KEEP_OR_FAIL = 'keep_or_fail'
@@ -551,14 +551,14 @@ const KEEP_OR_FAIL = 'keep_or_fail'
 
 ## Config\Option\SearchMode
 
-```php
+```
 const ALL_TERMS = 'all_terms'
 const ANY_TERMS = 'any_terms'
 ```
 
 ## Config\Option\Size
 
-```php
+```
 const LG = 'lg'
 const MD = 'md'
 const SM = 'sm'
@@ -567,14 +567,14 @@ const XL = 'xl'
 
 ## Config\Option\SortOrder
 
-```php
+```
 const ASC = 'ASC'
 const DESC = 'DESC'
 ```
 
 ## Config\Option\TextAlign
 
-```php
+```
 const CENTER = 'center'
 const LEFT = 'left'
 const RIGHT = 'right'
@@ -582,14 +582,14 @@ const RIGHT = 'right'
 
 ## Config\Option\TextDirection
 
-```php
+```
 const LTR = 'ltr'
 const RTL = 'rtl'
 ```
 
 ## Config\Option\ThemeColor
 
-```php
+```
 const Amber = …
 const Blue = …
 const Cyan = …
@@ -612,7 +612,7 @@ const Yellow = …
 
 ## Config\Theme
 
-```php
+```
 static new(): self
 
 font(Font|string|null $base = null, Font|string|null $monospace = null, ?int $baseWeight = null, ?array $features = null): self
@@ -625,7 +625,7 @@ spacing(string $value): self
 
 ## Config\UserMenu
 
-```php
+```
 static new(): self
 
 addMenuItems(array $items): self
@@ -641,7 +641,7 @@ setName(?string $name): self
 
 ## Contracts\Controller\CrudControllerInterface
 
-```php
+```
 static getEntityFqcn(): string
 
 autocomplete(AdminContext $context): JsonResponse
@@ -669,7 +669,7 @@ updateEntity(EntityManagerInterface $entityManager, object $entityInstance): voi
 
 ## Contracts\Controller\DashboardControllerInterface
 
-```php
+```
 configureActions(): Actions
 configureAssets(): Assets
 configureCrud(): Crud
@@ -682,7 +682,7 @@ index(): Response
 
 ## Controller\AbstractCrudController
 
-```php
+```
 static getSubscribedServices(): array
 
 protected ajaxEdit(EntityDto $entityDto, ?string $propertyName, bool $newValue): AfterCrudActionEvent
@@ -717,7 +717,7 @@ updateEntity(EntityManagerInterface $entityManager, object $entityInstance): voi
 
 ## Controller\AbstractDashboardController
 
-```php
+```
 static getSubscribedServices(): array
 
 configureActions(): Actions
@@ -732,7 +732,7 @@ index(): Response
 
 ## Field\ArrayField
 
-```php
+```
 static new(string $propertyName, TranslatableInterface|bool|string|null $label = null): self
 ```
 
@@ -740,7 +740,7 @@ Also accepts every FieldTrait method (see [Field\FieldTrait](#fieldfieldtrait)).
 
 ## Field\AssociationField
 
-```php
+```
 const OPTION_AUTOCOMPLETE = 'autocomplete'
 const OPTION_AUTOCOMPLETE_CALLBACK = 'autocompleteCallback'
 const OPTION_AUTOCOMPLETE_TEMPLATE = 'autocompleteTemplate'
@@ -773,7 +773,7 @@ Also accepts every FieldTrait method (see [Field\FieldTrait](#fieldfieldtrait)).
 
 ## Field\AvatarField
 
-```php
+```
 const OPTION_GRAVATAR_DEFAULT_IMAGE = 'gravatarDefaultImage'
 const OPTION_HEIGHT = 'height'
 const OPTION_IS_GRAVATAR_EMAIL = 'isGravatarEmail'
@@ -789,7 +789,7 @@ Also accepts every FieldTrait method (see [Field\FieldTrait](#fieldfieldtrait)).
 
 ## Field\BooleanField
 
-```php
+```
 const OPTION_BADGE_VARIANT = 'badgeVariant'
 const OPTION_HIDE_VALUE_WHEN_FALSE = 'hideValueWhenFalse'
 const OPTION_HIDE_VALUE_WHEN_TRUE = 'hideValueWhenTrue'
@@ -811,7 +811,7 @@ Also accepts every FieldTrait method (see [Field\FieldTrait](#fieldfieldtrait)).
 
 ## Field\ChoiceField
 
-```php
+```
 const OPTION_ALLOW_MULTIPLE_CHOICES = 'allowMultipleChoices'
 const OPTION_AUTOCOMPLETE = 'autocomplete'
 const OPTION_BADGE_VARIANT = 'badgeVariant'
@@ -844,7 +844,7 @@ Also accepts every FieldTrait method (see [Field\FieldTrait](#fieldfieldtrait)).
 
 ## Field\CodeEditorField
 
-```php
+```
 const OPTION_INDENT_WITH_TABS = 'indentWithTabs'
 const OPTION_LANGUAGE = 'language'
 const OPTION_NUM_OF_ROWS = 'numOfRows'
@@ -864,7 +864,7 @@ Also accepts every FieldTrait method (see [Field\FieldTrait](#fieldfieldtrait)).
 
 ## Field\CollectionField
 
-```php
+```
 const OPTION_ALLOW_ADD = 'allowAdd'
 const OPTION_ALLOW_DELETE = 'allowDelete'
 const OPTION_BADGE_VARIANT = 'badgeVariant'
@@ -896,7 +896,7 @@ Also accepts every FieldTrait method (see [Field\FieldTrait](#fieldfieldtrait)).
 
 ## Field\ColorField
 
-```php
+```
 const OPTION_SHOW_SAMPLE = 'showSample'
 const OPTION_SHOW_VALUE = 'showValue'
 
@@ -910,7 +910,7 @@ Also accepts every FieldTrait method (see [Field\FieldTrait](#fieldfieldtrait)).
 
 ## Field\CountryField
 
-```php
+```
 const FORMAT_ISO_3166_ALPHA2 = 'iso3166Alpha2'
 const FORMAT_ISO_3166_ALPHA3 = 'iso3166Alpha3'
 const OPTION_ALLOW_MULTIPLE_CHOICES = 'allowMultipleChoices'
@@ -934,7 +934,7 @@ Also accepts every FieldTrait method (see [Field\FieldTrait](#fieldfieldtrait)).
 
 ## Field\CurrencyField
 
-```php
+```
 const CURRENCY_NONE = 'XXX'
 const OPTION_BADGE_VARIANT = 'badgeVariant'
 const OPTION_SHOW_CODE = 'showCode'
@@ -953,7 +953,7 @@ Also accepts every FieldTrait method (see [Field\FieldTrait](#fieldfieldtrait)).
 
 ## Field\DateField
 
-```php
+```
 const OPTION_DATE_PATTERN = 'datePattern'
 const OPTION_WIDGET = 'widget'
 
@@ -970,7 +970,7 @@ Also accepts every FieldTrait method (see [Field\FieldTrait](#fieldfieldtrait)).
 
 ## Field\DateTimeField
 
-```php
+```
 const FORMAT_FULL = 'full'
 const FORMAT_LONG = 'long'
 const FORMAT_MEDIUM = 'medium'
@@ -998,7 +998,7 @@ Also accepts every FieldTrait method (see [Field\FieldTrait](#fieldfieldtrait)).
 
 ## Field\EmailField
 
-```php
+```
 static new(string $propertyName, TranslatableInterface|bool|string|null $label = null): self
 ```
 
@@ -1006,7 +1006,7 @@ Also accepts every FieldTrait method (see [Field\FieldTrait](#fieldfieldtrait)).
 
 ## Field\Field
 
-```php
+```
 static new(string $propertyName, TranslatableInterface|bool|string|null $label = null): self
 ```
 
@@ -1014,7 +1014,7 @@ Also accepts every FieldTrait method (see [Field\FieldTrait](#fieldfieldtrait)).
 
 ## Field\FieldTrait
 
-```php
+```
 addAssetMapperEntries(Asset|string ...$entryNamesOrAssets): self
 addCssClass(string $cssClass): self
 addCssFiles(Asset|string ...$pathsOrAssets): self
@@ -1069,7 +1069,7 @@ setVirtual(bool $isVirtual): self
 
 ## Field\FileField
 
-```php
+```
 const OPTION_BASE_PATH = 'basePath'
 const OPTION_DELETABLE = 'deletable'
 const OPTION_DOWNLOADABLE = 'downloadable'
@@ -1109,7 +1109,7 @@ Also accepts every FieldTrait method (see [Field\FieldTrait](#fieldfieldtrait)).
 
 ## Field\FormField
 
-```php
+```
 const OPTION_COLLAPSED = 'collapsed'
 const OPTION_COLLAPSIBLE = 'collapsible'
 const OPTION_FIELDSET_ERROR_COUNT = 'fieldsetErrorCount'
@@ -1136,7 +1136,7 @@ Also accepts every FieldTrait method (see [Field\FieldTrait](#fieldfieldtrait)).
 
 ## Field\HiddenField
 
-```php
+```
 static new(string $propertyName, TranslatableInterface|bool|string|null $label = null): self
 ```
 
@@ -1144,7 +1144,7 @@ Also accepts every FieldTrait method (see [Field\FieldTrait](#fieldfieldtrait)).
 
 ## Field\IdField
 
-```php
+```
 const OPTION_MAX_LENGTH = 'maxLength'
 
 static new(string $propertyName, TranslatableInterface|bool|string|null $label = null): self
@@ -1156,7 +1156,7 @@ Also accepts every FieldTrait method (see [Field\FieldTrait](#fieldfieldtrait)).
 
 ## Field\ImageField
 
-```php
+```
 const OPTION_BASE_PATH = 'basePath'
 const OPTION_DELETABLE = 'deletable'
 const OPTION_DOWNLOADABLE = 'downloadable'
@@ -1196,7 +1196,7 @@ Also accepts every FieldTrait method (see [Field\FieldTrait](#fieldfieldtrait)).
 
 ## Field\IntegerField
 
-```php
+```
 const OPTION_NUMBER_FORMAT = 'numberFormat'
 const OPTION_THOUSANDS_SEPARATOR = 'thousandsSeparator'
 
@@ -1210,7 +1210,7 @@ Also accepts every FieldTrait method (see [Field\FieldTrait](#fieldfieldtrait)).
 
 ## Field\LanguageField
 
-```php
+```
 const FORMAT_ISO_639_ALPHA2 = 'iso639Alpha2'
 const FORMAT_ISO_639_ALPHA3 = 'iso639Alpha3'
 const OPTION_BADGE_VARIANT = 'badgeVariant'
@@ -1234,7 +1234,7 @@ Also accepts every FieldTrait method (see [Field\FieldTrait](#fieldfieldtrait)).
 
 ## Field\LocaleField
 
-```php
+```
 const OPTION_BADGE_VARIANT = 'badgeVariant'
 const OPTION_LOCALE_CODES_TO_KEEP = 'localeCodesToKeep'
 const OPTION_LOCALE_CODES_TO_REMOVE = 'localeCodesToRemove'
@@ -1254,7 +1254,7 @@ Also accepts every FieldTrait method (see [Field\FieldTrait](#fieldfieldtrait)).
 
 ## Field\MoneyField
 
-```php
+```
 const OPTION_CURRENCY = 'currency'
 const OPTION_CURRENCY_PROPERTY_PATH = 'currencyPropertyPath'
 const OPTION_NUM_DECIMALS = 'numDecimals'
@@ -1274,7 +1274,7 @@ Also accepts every FieldTrait method (see [Field\FieldTrait](#fieldfieldtrait)).
 
 ## Field\NumberField
 
-```php
+```
 const OPTION_DECIMAL_SEPARATOR = 'decimalSeparator'
 const OPTION_NUMBER_FORMAT = 'numberFormat'
 const OPTION_NUM_DECIMALS = 'numDecimals'
@@ -1296,7 +1296,7 @@ Also accepts every FieldTrait method (see [Field\FieldTrait](#fieldfieldtrait)).
 
 ## Field\PercentField
 
-```php
+```
 const OPTION_NUM_DECIMALS = 'numDecimals'
 const OPTION_ROUNDING_MODE = 'roundingMode'
 const OPTION_STORED_AS_FRACTIONAL = 'storedAsFractional'
@@ -1314,7 +1314,7 @@ Also accepts every FieldTrait method (see [Field\FieldTrait](#fieldfieldtrait)).
 
 ## Field\SlugField
 
-```php
+```
 const OPTION_TARGET_FIELD_NAME = 'targetFieldName'
 const OPTION_UNLOCK_CONFIRMATION_MESSAGE = 'unlockConfirmationMessage'
 
@@ -1328,7 +1328,7 @@ Also accepts every FieldTrait method (see [Field\FieldTrait](#fieldfieldtrait)).
 
 ## Field\TelephoneField
 
-```php
+```
 static new(string $propertyName, TranslatableInterface|bool|string|null $label = null): self
 ```
 
@@ -1336,7 +1336,7 @@ Also accepts every FieldTrait method (see [Field\FieldTrait](#fieldfieldtrait)).
 
 ## Field\TextEditorField
 
-```php
+```
 const OPTION_NUM_OF_ROWS = 'numOfRows'
 const OPTION_TRIX_EDITOR_CONFIG = 'trixEditorConfig'
 
@@ -1350,7 +1350,7 @@ Also accepts every FieldTrait method (see [Field\FieldTrait](#fieldfieldtrait)).
 
 ## Field\TextField
 
-```php
+```
 const OPTION_MAX_LENGTH = 'maxLength'
 const OPTION_RENDER_AS_HTML = 'renderAsHtml'
 const OPTION_STRIP_TAGS = 'stripTags'
@@ -1366,7 +1366,7 @@ Also accepts every FieldTrait method (see [Field\FieldTrait](#fieldfieldtrait)).
 
 ## Field\TextareaField
 
-```php
+```
 const OPTION_MAX_LENGTH = 'maxLength'
 const OPTION_NUM_OF_ROWS = 'numOfRows'
 const OPTION_RENDER_AS_HTML = 'renderAsHtml'
@@ -1384,7 +1384,7 @@ Also accepts every FieldTrait method (see [Field\FieldTrait](#fieldfieldtrait)).
 
 ## Field\TimeField
 
-```php
+```
 const OPTION_TIME_PATTERN = 'timePattern'
 const OPTION_WIDGET = 'widget'
 
@@ -1401,7 +1401,7 @@ Also accepts every FieldTrait method (see [Field\FieldTrait](#fieldfieldtrait)).
 
 ## Field\TimezoneField
 
-```php
+```
 static new(string $propertyName, TranslatableInterface|bool|string|null $label = null): self
 ```
 
@@ -1409,7 +1409,7 @@ Also accepts every FieldTrait method (see [Field\FieldTrait](#fieldfieldtrait)).
 
 ## Field\UrlField
 
-```php
+```
 const OPTION_ALLOWED_PROTOCOLS = 'allowedProtocols'
 const OPTION_DEFAULT_PROTOCOL = 'defaultProtocol'
 const OPTION_IS_UNSAFE = 'isUnsafe'
@@ -1424,7 +1424,7 @@ Also accepts every FieldTrait method (see [Field\FieldTrait](#fieldfieldtrait)).
 
 ## Filter\ArrayFilter
 
-```php
+```
 static new(string $propertyName, $label = null): self
 
 apply(QueryBuilder $queryBuilder, FilterDataDto $filterDataDto, ?FieldDto $fieldDto, EntityDto $entityDto): void
@@ -1437,7 +1437,7 @@ Also accepts every FilterTrait method (see [Filter\FilterTrait](#filterfiltertra
 
 ## Filter\BooleanFilter
 
-```php
+```
 static new(string $propertyName, $label = null): self
 
 apply(QueryBuilder $queryBuilder, FilterDataDto $filterDataDto, ?FieldDto $fieldDto, EntityDto $entityDto): void
@@ -1447,7 +1447,7 @@ Also accepts every FilterTrait method (see [Filter\FilterTrait](#filterfiltertra
 
 ## Filter\ChoiceFilter
 
-```php
+```
 static new(string $propertyName, $label = null): self
 
 canSelectMultiple(bool $selectMultiple = true): self
@@ -1462,13 +1462,13 @@ Also accepts every FilterTrait method (see [Filter\FilterTrait](#filterfiltertra
 
 ## Filter\ChoiceFilterApplyTrait
 
-```php
+```
 apply(QueryBuilder $queryBuilder, FilterDataDto $filterDataDto, ?FieldDto $fieldDto, EntityDto $entityDto): void
 ```
 
 ## Filter\ComparisonFilter
 
-```php
+```
 static new(string $propertyName, $label = null): self
 
 apply(QueryBuilder $queryBuilder, FilterDataDto $filterDataDto, ?FieldDto $fieldDto, EntityDto $entityDto): void
@@ -1478,7 +1478,7 @@ Also accepts every FilterTrait method (see [Filter\FilterTrait](#filterfiltertra
 
 ## Filter\CountryFilter
 
-```php
+```
 const OPTION_COUNTRY_CODES_TO_KEEP = 'countryCodesToKeep'
 const OPTION_COUNTRY_CODES_TO_REMOVE = 'countryCodesToRemove'
 const OPTION_PREFERRED_CHOICES = 'preferredChoices'
@@ -1500,7 +1500,7 @@ Also accepts every FilterTrait method (see [Filter\FilterTrait](#filterfiltertra
 
 ## Filter\CurrencyFilter
 
-```php
+```
 const OPTION_CURRENCY_CODES_TO_KEEP = 'currencyCodesToKeep'
 const OPTION_CURRENCY_CODES_TO_REMOVE = 'currencyCodesToRemove'
 const OPTION_PREFERRED_CHOICES = 'preferredChoices'
@@ -1520,7 +1520,7 @@ Also accepts every FilterTrait method (see [Filter\FilterTrait](#filterfiltertra
 
 ## Filter\DateTimeFilter
 
-```php
+```
 static new(string $propertyName, $label = null): self
 
 apply(QueryBuilder $queryBuilder, FilterDataDto $filterDataDto, ?FieldDto $fieldDto, EntityDto $entityDto): void
@@ -1530,7 +1530,7 @@ Also accepts every FilterTrait method (see [Filter\FilterTrait](#filterfiltertra
 
 ## Filter\EntityFilter
 
-```php
+```
 static new(string $propertyName, $label = null): self
 
 apply(QueryBuilder $queryBuilder, FilterDataDto $filterDataDto, ?FieldDto $fieldDto, EntityDto $entityDto): void
@@ -1542,7 +1542,7 @@ Also accepts every FilterTrait method (see [Filter\FilterTrait](#filterfiltertra
 
 ## Filter\FilterTrait
 
-```php
+```
 getAsDto(): FilterDto
 setFilterFqcn(string $fqcn): self
 setFormType(string $formType): self
@@ -1554,7 +1554,7 @@ setProperty(string $propertyName): self
 
 ## Filter\LanguageFilter
 
-```php
+```
 const OPTION_LANGUAGE_CODES_TO_KEEP = 'languageCodesToKeep'
 const OPTION_LANGUAGE_CODES_TO_REMOVE = 'languageCodesToRemove'
 const OPTION_PREFERRED_CHOICES = 'preferredChoices'
@@ -1576,7 +1576,7 @@ Also accepts every FilterTrait method (see [Filter\FilterTrait](#filterfiltertra
 
 ## Filter\LocaleFilter
 
-```php
+```
 const OPTION_LOCALE_CODES_TO_KEEP = 'localeCodesToKeep'
 const OPTION_LOCALE_CODES_TO_REMOVE = 'localeCodesToRemove'
 const OPTION_PREFERRED_CHOICES = 'preferredChoices'
@@ -1596,7 +1596,7 @@ Also accepts every FilterTrait method (see [Filter\FilterTrait](#filterfiltertra
 
 ## Filter\NullFilter
 
-```php
+```
 const CHOICE_VALUE_NOT_NULL = 'not_null'
 const CHOICE_VALUE_NULL = 'null'
 
@@ -1610,7 +1610,7 @@ Also accepts every FilterTrait method (see [Filter\FilterTrait](#filterfiltertra
 
 ## Filter\NumericFilter
 
-```php
+```
 static new(string $propertyName, $label = null): self
 
 apply(QueryBuilder $queryBuilder, FilterDataDto $filterDataDto, ?FieldDto $fieldDto, EntityDto $entityDto): void
@@ -1620,7 +1620,7 @@ Also accepts every FilterTrait method (see [Filter\FilterTrait](#filterfiltertra
 
 ## Filter\TextFilter
 
-```php
+```
 static new(string $propertyName, $label = null): self
 
 apply(QueryBuilder $queryBuilder, FilterDataDto $filterDataDto, ?FieldDto $fieldDto, EntityDto $entityDto): void
@@ -1630,7 +1630,7 @@ Also accepts every FilterTrait method (see [Filter\FilterTrait](#filterfiltertra
 
 ## Filter\TimezoneFilter
 
-```php
+```
 const OPTION_FOR_COUNTRY_CODE = 'forCountryCode'
 const OPTION_PREFERRED_CHOICES = 'preferredChoices'
 const OPTION_TIMEZONE_IDENTIFIERS_TO_KEEP = 'timezoneIdentifiersToKeep'
@@ -1652,7 +1652,7 @@ Also accepts every FilterTrait method (see [Filter\FilterTrait](#filterfiltertra
 
 ## Router\AdminUrlGenerator
 
-```php
+```
 generateUrl(): string
 get(string $paramName): mixed
 set(string $paramName, mixed $paramValue): AdminUrlGeneratorInterface
@@ -1670,7 +1670,7 @@ unsetAllExcept(string ...$namesOfParamsToKeep): AdminUrlGeneratorInterface
 
 ## Test\AbstractCrudTestCase
 
-```php
+```
 protected AdminUrlGeneratorInterface $adminUrlGenerator
 protected KernelBrowser $client
 protected EntityManagerInterface $entityManager
@@ -1691,7 +1691,7 @@ Also accepts every CrudTestUrlGeneration method (see [Test\Trait\CrudTestUrlGene
 
 ## Test\Trait\CrudTestActions
 
-```php
+```
 protected clickOnIndexGlobalAction(string $globalAction): void
 ```
 
@@ -1699,7 +1699,7 @@ Also accepts every CrudTestSelectors method (see [Test\Trait\CrudTestSelectors](
 
 ## Test\Trait\CrudTestFormAsserts
 
-```php
+```
 protected assertFormFieldExists(string $fieldName, ?string $message = null): void
 protected assertFormFieldHasLabel(string $fieldName, string $label, ?string $message = null): void
 protected assertFormFieldNotExists(string $fieldName, ?string $message = null): void
@@ -1710,7 +1710,7 @@ Also accepts every CrudTestSelectors method (see [Test\Trait\CrudTestSelectors](
 
 ## Test\Trait\CrudTestIndexAsserts
 
-```php
+```
 protected static assertIndexFullEntityCount(int $expectedIndexFullEntityCount, ?string $message = null): void
 
 protected assertGlobalActionDisplays(string $action, string $actionDisplay, ?string $message = null): void
@@ -1733,7 +1733,7 @@ Also accepts every CrudTestSelectors method (see [Test\Trait\CrudTestSelectors](
 
 ## Test\Trait\CrudTestSelectors
 
-```php
+```
 protected getActionSelector(string $action): string
 protected getEntityFormSelector(): string
 protected getFormEntity(): string
@@ -1750,7 +1750,7 @@ protected getIndexHeaderRowSelector(): string
 
 ## Test\Trait\CrudTestUrlGeneration
 
-```php
+```
 protected generateDetailUrl(int|string $id, ?string $dashboardFqcn = null, ?string $controllerFqcn = null): string
 protected generateEditFormUrl(int|string $id, ?string $dashboardFqcn = null, ?string $controllerFqcn = null): string
 protected generateFilterRenderUrl(?string $dashboardFqcn = null, ?string $controllerFqcn = null): string

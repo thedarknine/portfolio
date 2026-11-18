@@ -124,7 +124,7 @@ is an annotated git tag on the released commit of `main`, with a GitHub release;
 
 ## EasyAdmin guidelines
 
-This project uses EasyAdmin 5.10.1.
+This project uses EasyAdmin 5.10.2.
 
 Before creating or modifying admin dashboards, CRUD controllers, fields, actions,
 filters or their tests, read and follow the `easyadmin` skill at `.claude/skills/easyadmin/SKILL.md`.

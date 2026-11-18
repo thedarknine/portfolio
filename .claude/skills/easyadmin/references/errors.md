@@ -4,7 +4,7 @@ Messages that EasyAdmin 5 (or PHPStan) shows for the most common mistakes.
 Search for a fragment of the message you got.
 
 | Message contains | Fix |
-| --- | --- |
+|---|---|
 | `must apply the #[AdminDashboard] attribute` | Add `#[AdminDashboard(routePath: '/admin', routeName: 'admin')]` to the dashboard class. |
 | `missing either the "routePath" or "routeName" arguments` | Pass both arguments to `#[AdminDashboard]`. |
 | `is missing the #[AdminRoute] attribute` | Add `#[AdminRoute('/{id}/<action>', name: '<action>')]` to the controller method named in the message. |
