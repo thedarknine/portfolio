@@ -108,8 +108,25 @@ Decisions that shape the fields of every CRUD:
 
 ## Adding a CRUD
 
-The first CRUD controllers (arcade categories, creation types) set the pattern. There is no shared base class for
-CRUD controllers yet: it will be decided once a few different CRUD controllers exist.
+The first CRUD controllers (arcade categories, creation types, skill types, skills) set the pattern.
+
+### Settings shared by every CRUD
+
+`DashboardController::configureCrud()` and `configureActions()` build the defaults that every CRUD controller
+receives as the `$crud` and `$actions` arguments of its own methods (`AdminContextFactory` and `ActionFactory` in the
+bundle). Settings shared by all the CRUD controllers live there, not in a base class:
+
+- `showEntityActionsInlined()`;
+- the « Annuler » action on the edit and new pages (`asWarningAction()`: `setCssClass()` would drop the default
+  classes of the button).
+
+A CRUD controller always starts from the `$crud` and `$actions` it receives, never from `Crud::new()` or
+`Actions::new()`, otherwise it loses these defaults.
+
+Only settings valid for **every** entity go there. `setDefaultSort()` is not validated by EasyAdmin: a sort on
+`position` in the dashboard would break the list of every entity without that property. Sorting stays in each CRUD.
+
+### Steps
 
 1. Generate the controller with the maker: `bin/console make:admin:crud "App\Entity\ArcadeType"`.
 2. Complete what the maker leaves out:
@@ -149,5 +166,15 @@ Each CRUD test checks three things:
 - the form: `generateNewFormUrl()`, then `assertFormFieldExists()` / `assertFormFieldNotExists()`;
 - a real creation: fill `$this->getEntityFormSelector()` with fields named after the entity
   (`ArcadeType[name]`), submit, assert the redirect and find the entity in the database.
+- for a required field or a relation, a rejected submission: the form is shown again with a **422** status
+  (`CrudResponseListener`) and nothing is saved.
+
+Things to know:
+
+- **The test database contains the test fixtures** (`test:prepare` loads them); DAMA only rolls back what each test
+  adds. Create the data a test relies on in the test itself instead of depending on the fixtures.
+- **A relation is filled with the id** of the related entity (`'Skill[skillType]' => (string) $type->getId()`).
+- **An empty select must be sent explicitly.** Like a browser, the crawler sends the first option of a select left
+  unfilled. To send an empty value, call `disableValidation()` on the crawler form, then set it to `''`.
 
 The helpers are listed in `.claude/skills/easyadmin/references/api.md` (`Test\Trait\*` sections).
