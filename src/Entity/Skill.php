@@ -52,7 +52,7 @@ class Skill implements SortableEntityInterface
     private ?int $endYear = null;
 
     #[ORM\Column]
-    #[Assert\Range(min: 0, max: 100, notInRangeMessage: 'Level must be between {{ min }} and {{ max }}.')]
+    #[Assert\Range(min: 0, max: 10, notInRangeMessage: 'Level must be between {{ min }} and {{ max }}.')]
     private ?int $level = null;
 
     // Positions are counted per skill type, not across all skills

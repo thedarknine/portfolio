@@ -38,7 +38,7 @@ class SkillValidationTest extends KernelTestCase
             ->setSlug('symfony')
             ->setStartYear(2011)
             ->setEndYear(2021)
-            ->setLevel(90)
+            ->setLevel(9)
             ->setLogo('symfony.png')
             ->setPosition(1)
             ->setPublished(true)
@@ -55,7 +55,7 @@ class SkillValidationTest extends KernelTestCase
 
         $this->assertSame(2011, $skill->getStartYear());
         $this->assertSame(2021, $skill->getEndYear());
-        $this->assertSame(90, $skill->getLevel());
+        $this->assertSame(9, $skill->getLevel());
         $this->assertTrue($skill->isPublished());
         $this->assertSame(1, $skill->getPosition());
     }
@@ -94,7 +94,7 @@ class SkillValidationTest extends KernelTestCase
             ->setName('PHP')
             ->setStartYear(2026)
             ->setEndYear(2022)
-            ->setLevel(85)
+            ->setLevel(8)
             ->setLogo('php.png')
             ->setSkillType(new SkillType());
 
