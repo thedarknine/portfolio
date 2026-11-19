@@ -50,3 +50,14 @@
     opacity: 0;
     transform: translateX(16px);
 }
+
+/* Hide the spin buttons of number inputs */
+input[type="number"] {
+    appearance: textfield;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+}
