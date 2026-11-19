@@ -38,7 +38,6 @@ class SkillTypeCrudController extends AbstractCrudController
             ->setEntityLabelInSingular('Type de compétence')
             ->setEntityLabelInPlural('Types de compétences')
             ->setDefaultSort(['position' => 'ASC'])
-            ->showEntityActionsInlined()
         ;
     }
 

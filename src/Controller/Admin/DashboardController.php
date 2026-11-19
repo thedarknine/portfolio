@@ -13,7 +13,10 @@ declare(strict_types=1);
 namespace App\Controller\Admin;
 
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminDashboard;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Assets;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\MenuItem;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Option\Font;
@@ -54,6 +57,7 @@ class DashboardController extends AbstractDashboardController
     {
         yield MenuItem::linkToDashboard('Dashboard', 'fa fa-home');
 
+
         yield MenuItem::linkTo(ArcadeTypeCrudController::class, 'Arcade > Catégories', 'fa-solid fa-gamepad');
         yield MenuItem::linkTo(CreationTypeCrudController::class, 'Types > Créations', 'fa fa-brush');
         yield MenuItem::linkTo(SkillTypeCrudController::class, 'Types > Compétences', 'fa fa-code');
@@ -68,6 +72,30 @@ class DashboardController extends AbstractDashboardController
             ->addMenuItems([
                 MenuItem::linkToRoute('Double authentification', 'fa fa-user-shield', 'admin_profile'),
             ]);
+    }
+
+    #[\Override]
+    public function configureCrud(): Crud
+    {
+        return parent::configureCrud()
+            ->showEntityActionsInlined();
+    }
+
+    #[\Override]
+    public function configureActions(): Actions
+    {
+        // Inherit parent configuration
+        $actions = parent::configureActions();
+
+        // Define cancel action with icon and styling
+        $cancelAction = Action::new('cancel', 'Annuler', 'fa fa-times')
+            ->linkToCrudAction(Action::INDEX)
+            ->asWarningAction();
+
+        // Apply to edit and create pages
+        return $actions
+            ->add(Crud::PAGE_EDIT, $cancelAction)
+            ->add(Crud::PAGE_NEW, $cancelAction);
     }
 
     #[\Override]

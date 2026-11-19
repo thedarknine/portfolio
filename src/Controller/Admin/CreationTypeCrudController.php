@@ -36,7 +36,6 @@ class CreationTypeCrudController extends AbstractCrudController
             ->setEntityLabelInSingular('Type de création')
             ->setEntityLabelInPlural('Types de créations')
             ->setDefaultSort(['position' => 'ASC'])
-            ->showEntityActionsInlined()
         ;
     }
 

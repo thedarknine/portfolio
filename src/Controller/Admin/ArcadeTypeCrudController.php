@@ -36,7 +36,6 @@ class ArcadeTypeCrudController extends AbstractCrudController
             ->setEntityLabelInSingular('Catégorie Arcade')
             ->setEntityLabelInPlural('Catégories Arcade')
             ->setDefaultSort(['position' => 'ASC'])
-            ->showEntityActionsInlined()
         ;
     }
 
