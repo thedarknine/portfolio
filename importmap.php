@@ -25,10 +25,10 @@
 return [
     'app' => ['path' => './assets/app.js', 'entrypoint' => true],
     'gallery' => ['path' => './assets/scripts/gallery.js', 'entrypoint' => true],
+    '@symfony/stimulus-bundle' => ['path' => './vendor/symfony/stimulus-bundle/assets/dist/loader.js'],
     'photoswipe' => ['version' => '5.4.4'],
     'photoswipe/dist/photoswipe.min.css' => ['version' => '5.4.4', 'type' => 'css'],
     'photoswipe/lightbox' => ['version' => '5.4.4'],
     '@hotwired/stimulus' => ['version' => '3.2.2'],
-    'altcha/dist/main/altcha.i18n.js' => ['version' => '3.1.0'],
-    '@symfony/stimulus-bundle' => ['path' => './vendor/symfony/stimulus-bundle/assets/dist/loader.js'],
+    'altcha/dist/main/altcha.i18n.js' => ['version' => '3.9.2'],
 ];
