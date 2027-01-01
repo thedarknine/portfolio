@@ -26,6 +26,8 @@ nelmio_security:
                 "https://analytics.carolinenoyer.fr",
                 "https://medias.carolinenoyer.fr"
             ]
+            # Altcha solves its challenge in web workers created from blob: URLs
+            worker-src: ["'self'", "blob:"]
             style-src: ["'self'", "'unsafe-inline'"]
             font-src: ["'self'"]
             base-uri: ["'self'"]
