@@ -39,7 +39,7 @@ class EducationRepository extends ServiceEntityRepository
                   ->setParameter('schoolType', $schoolType);
         }
 
-        return $query->orderBy('educ.year', 'DESC')
+        return $query->orderBy('educ.year', \SortDirection::Descending)
                      ->getQuery()
                      ->getResult();
     }

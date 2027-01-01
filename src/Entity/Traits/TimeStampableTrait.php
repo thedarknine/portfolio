@@ -10,6 +10,7 @@
 
 namespace App\Entity\Traits;
 
+use Doctrine\DBAL\Schema\DefaultExpression\CurrentTimestamp;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
@@ -18,7 +19,7 @@ use Gedmo\Mapping\Annotation as Gedmo;
 trait TimeStampableTrait
 {
     #[Gedmo\Timestampable(on: 'create')]
-    #[ORM\Column(type: Types::DATETIME_MUTABLE, options: ['default' => 'CURRENT_TIMESTAMP'])]
+    #[ORM\Column(type: Types::DATETIME_MUTABLE, options: ['default' => new CurrentTimestamp()])]
     protected ?\DateTimeInterface $createdAt;
 
     #[Gedmo\Timestampable(on: 'update')]

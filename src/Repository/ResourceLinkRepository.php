@@ -34,7 +34,7 @@ class ResourceLinkRepository extends ServiceEntityRepository
     public function findAllAsArray(array $filters = []): array
     {
         $query = $this->createQueryBuilder('r')
-            ->orderBy('r.position', 'ASC');
+            ->orderBy('r.position', \SortDirection::Ascending);
 
         foreach ($filters as $key => $value) {
             $query->andWhere("r.$key = :$key")

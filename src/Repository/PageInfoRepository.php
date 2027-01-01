@@ -44,7 +44,7 @@ class PageInfoRepository extends ServiceEntityRepository
     public function findAllAsArray(?array $filters = []): array
     {
         $query = $this->createQueryBuilder('p')
-            ->orderBy('p.position', 'ASC');
+            ->orderBy('p.position', \SortDirection::Ascending);
 
         foreach ($filters as $key => $value) {
             $query->andWhere("p.$key = :$key")
@@ -64,7 +64,7 @@ class PageInfoRepository extends ServiceEntityRepository
             ->andWhere('p.parent IS NULL')
             ->andWhere('p.published = :published')
             ->setParameter('published', true)
-            ->orderBy('p.position', 'ASC')
+            ->orderBy('p.position', \SortDirection::Ascending)
             ->getQuery()
             ->getResult();
     }
@@ -84,8 +84,8 @@ class PageInfoRepository extends ServiceEntityRepository
             ->andWhere('p.inHeader = :inHeader')
             ->setParameter('published', true)
             ->setParameter('inHeader', true)
-            ->orderBy('p.position', 'ASC')
-            ->addOrderBy('c.position', 'ASC')
+            ->orderBy('p.position', \SortDirection::Ascending)
+            ->addOrderBy('c.position', \SortDirection::Ascending)
             ->getQuery()
             ->getResult();
     }
@@ -96,7 +96,7 @@ class PageInfoRepository extends ServiceEntityRepository
     public function findChildrenPages(bool $published = true, ?int $parentId = null): array
     {
         $query = $this->createQueryBuilder('p')
-            ->orderBy('p.position', 'ASC');
+            ->orderBy('p.position', \SortDirection::Ascending);
 
         if (null !== $parentId) {
             $query->andWhere('p.parent = :parentId')

@@ -65,7 +65,7 @@ class Experience
 
     /** @var Collection<int, ExperienceItem> */
     #[ORM\OneToMany(targetEntity: ExperienceItem::class, mappedBy: 'experience')]
-    #[ORM\OrderBy(['position' => 'ASC'])]
+    #[ORM\OrderBy(['position' => \SortDirection::Ascending])]
     #[Assert\Valid]
     private Collection $items;
 

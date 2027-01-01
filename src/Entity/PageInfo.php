@@ -73,7 +73,7 @@ class PageInfo implements SortableEntityInterface
 
     /** @var Collection<int, PageInfo> */
     #[ORM\OneToMany(targetEntity: self::class, mappedBy: 'parent')]
-    #[ORM\OrderBy(['position' => 'ASC'])] // adapte le nom de colonne selon ton SortableTrait
+    #[ORM\OrderBy(['position' => \SortDirection::Ascending])] // adapte le nom de colonne selon ton SortableTrait
     private Collection $children;
 
     public function __construct()
