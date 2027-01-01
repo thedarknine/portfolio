@@ -31,7 +31,7 @@ class ArcadeTypeRepository extends ServiceEntityRepository
     {
         return $this->createQueryBuilder('arc')
             ->select('arc')
-            ->orderBy('arc.position', 'ASC')
+            ->orderBy('arc.position', \SortDirection::Ascending)
             ->getQuery()
             ->getResult();
     }

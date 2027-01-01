@@ -31,7 +31,7 @@ class ProjectRepository extends ServiceEntityRepository
     {
         return $this->createQueryBuilder('proj')
             ->select('proj')
-            ->orderBy('proj.year', 'DESC')
+            ->orderBy('proj.year', \SortDirection::Descending)
             ->getQuery()
             ->getResult();
     }

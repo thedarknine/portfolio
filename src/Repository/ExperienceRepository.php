@@ -32,7 +32,7 @@ class ExperienceRepository extends ServiceEntityRepository
         return $this->createQueryBuilder('exp')
             ->addSelect('comp')
             ->join('exp.company', 'comp')
-            ->orderBy('exp.startDate', 'DESC')
+            ->orderBy('exp.startDate', \SortDirection::Descending)
             ->setMaxResults($limit)
             ->getQuery()
             ->getResult();

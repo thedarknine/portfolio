@@ -92,4 +92,7 @@ curl -fsSL "$GITHUB/janreges/siteone-crawler/releases/download/v$SITEONE_VERSION
 chmod +x /opt/siteone-crawler/siteone-crawler
 ln -sf /opt/siteone-crawler/siteone-crawler /usr/local/bin/siteone-crawler
 
-npm install -g "pnpm@$PNPM_VERSION"
+# npm 12 blocks install scripts by default, but pnpm needs its own to install its native binary
+npm install -g --allow-scripts=pnpm "pnpm@$PNPM_VERSION"
+# Started without a shell, as "docker compose exec" does: fails the build if the binary is missing
+env pnpm --version

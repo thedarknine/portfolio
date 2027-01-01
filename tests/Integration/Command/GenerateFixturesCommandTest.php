@@ -141,7 +141,7 @@ class GenerateFixturesCommandTest extends KernelTestCase
         $this->assertFileExists($this->experienceFixturePath);
         $fileContent = file_get_contents($this->experienceFixturePath);
 
-        $this->assertStringContainsString('use App\Entity\Company;', $fileContent);
+        $this->assertStringContainsString('use ' . Company::class . ';', $fileContent);
         $this->assertStringContainsString('implements DependentFixtureInterface, FixtureGroupInterface', $fileContent); // 🎯 MAJ assertion (les 2 interfaces)
         $this->assertStringContainsString('return [\'testing_unit\'];', $fileContent); // 🎯 On vérifie que le groupe généré est bien 'test'
         $this->assertStringContainsString('CompanyAutoFixture::class', $fileContent);

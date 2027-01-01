@@ -31,7 +31,7 @@ class PhotoTypeRepository extends ServiceEntityRepository
     {
         return $this->createQueryBuilder('phot')
             ->select('phot')
-            ->orderBy('phot.position', 'ASC')
+            ->orderBy('phot.position', \SortDirection::Ascending)
             ->getQuery()
             ->getResult();
     }

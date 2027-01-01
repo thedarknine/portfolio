@@ -82,7 +82,7 @@ class PageInfoCrudController extends AbstractCrudController
             ->setFormTypeOption('choice_label', 'title')
             ->setFormTypeOption('query_builder', fn (PageInfoRepository $repository): QueryBuilder => $repository->createQueryBuilder('p')
                 ->andWhere('p.parent IS NULL')
-                ->orderBy('p.position', 'ASC'))
+                ->orderBy('p.position', \SortDirection::Ascending))
             ->setHelp('Sélectionnez la page parente si cette page est une sous-page.');
 
         yield ChoiceField::new('category', 'Catégorie')

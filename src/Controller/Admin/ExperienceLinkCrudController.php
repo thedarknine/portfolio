@@ -111,7 +111,7 @@ class ExperienceLinkCrudController extends AbstractCrudController
                 ? $page->getParent()->getTitle() . ' > ' . $page->getTitle()
                 : $page->getTitle())
             ->setFormTypeOption('query_builder', fn (PageInfoRepository $repository): QueryBuilder => $repository->createQueryBuilder('p')
-                ->orderBy('p.position', 'ASC'))
+                ->orderBy('p.position', \SortDirection::Ascending))
             ->setHelp('Uniquement requis si le type de lien est "Détail".');
     }
 }
