@@ -1895,6 +1895,27 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         nelmio_security?: NelmioSecurityConfig,
  *         stimulus?: StimulusConfig,
  *     },
+ *     "when@panther"?: array{
+ *         imports?: ImportsConfig,
+ *         parameters?: ParametersConfig,
+ *         services?: ServicesConfig,
+ *         framework?: FrameworkConfig,
+ *         twig?: TwigConfig,
+ *         twig_extra?: TwigExtraConfig,
+ *         symfonycasts_tailwind?: SymfonycastsTailwindConfig,
+ *         doctrine?: DoctrineConfig,
+ *         doctrine_migrations?: DoctrineMigrationsConfig,
+ *         twig_component?: TwigComponentConfig,
+ *         security?: SecurityConfig,
+ *         stof_doctrine_extensions?: StofDoctrineExtensionsConfig,
+ *         monolog?: MonologConfig,
+ *         presta_sitemap?: PrestaSitemapConfig,
+ *         scheb_two_factor?: SchebTwoFactorConfig,
+ *         ux_icons?: UxIconsConfig,
+ *         altcha?: AltchaConfig,
+ *         nelmio_security?: NelmioSecurityConfig,
+ *         stimulus?: StimulusConfig,
+ *     },
  *     "when@prod"?: array{
  *         imports?: ImportsConfig,
  *         parameters?: ParametersConfig,
@@ -2021,6 +2042,7 @@ namespace Symfony\Component\Routing\Loader\Configurator;
  * }
  * @psalm-type RoutesConfig = array{
  *     "when@dev"?: array<string, RouteConfig|ImportConfig|AliasConfig>,
+ *     "when@panther"?: array<string, RouteConfig|ImportConfig|AliasConfig>,
  *     "when@prod"?: array<string, RouteConfig|ImportConfig|AliasConfig>,
  *     "when@test"?: array<string, RouteConfig|ImportConfig|AliasConfig>,
  *     ...<string, RouteConfig|ImportConfig|AliasConfig>
