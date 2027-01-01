@@ -64,12 +64,12 @@ class Project
     /** @var Collection<int, ProjectTag> */
     #[ORM\ManyToMany(targetEntity: ProjectTag::class, inversedBy: 'projects')]
     #[ORM\JoinTable(name: 'project_project_tag')]
-    #[ORM\OrderBy(['position' => 'ASC'])]
+    #[ORM\OrderBy(['position' => \SortDirection::Ascending])]
     private Collection $tags;
 
     /** @var Collection<int, Screenshot> */
     #[ORM\OneToMany(targetEntity: Screenshot::class, mappedBy: 'project', cascade: ['persist'], orphanRemoval: true)]
-    #[ORM\OrderBy(['position' => 'ASC'])]
+    #[ORM\OrderBy(['position' => \SortDirection::Ascending])]
     #[Assert\Valid]
     private Collection $screenshots;
 

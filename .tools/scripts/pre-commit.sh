@@ -28,6 +28,7 @@ fi
 md_files=$(git diff --cached --name-only --diff-filter=ACMR -- '*.md')
 if [ -n "$md_files" ]; then
     echo "📝 markdownlint: checking staged Markdown files"
+    # --no-globs: the config lists every Markdown file, only the staged ones are wanted here
     # shellcheck disable=SC2086 # word splitting is wanted: one argument per file
-    pnpm exec markdownlint-cli2 --config "$CONFIG_DIR/markdownlint-cli2.yaml" $md_files
+    pnpm exec markdownlint-cli2 --no-globs --config "$CONFIG_DIR/markdownlint-cli2.yaml" $md_files
 fi

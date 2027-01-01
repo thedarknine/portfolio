@@ -31,7 +31,7 @@ class CreationTypeRepository extends ServiceEntityRepository
     {
         return $this->createQueryBuilder('crea')
             ->select('crea')
-            ->orderBy('crea.position', 'ASC')
+            ->orderBy('crea.position', \SortDirection::Ascending)
             ->getQuery()
             ->getResult();
     }

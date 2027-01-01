@@ -31,8 +31,7 @@ branch.
 Run the following commands to check for outdated dependencies:
 
 ```bash
-docker compose exec app composer outdated --direct
-docker compose exec app pnpm outdated
+task symfony:outdated
 ```
 
 If there are updates available, run the following commands to update the dependencies:
@@ -222,7 +221,7 @@ Protected paths, never sent nor deleted:
 | | |
 | --- | --- |
 | **Runs on** | The server |
-| **Does** | Runs the Doctrine migrations, clears and warms up the production cache, then dumps the sitemap. |
+| **Does** | Deletes the cache of the previous release, runs the Doctrine migrations, clears and warms up the production cache, then dumps the sitemap. |
 | **Changes** | The database schema (if the release has migrations), `var/cache/prod/`, `public/sitemap*.xml`. |
 | **On failure** | The site stays in maintenance. If a migration failed, the database may be half migrated: [roll back](#rolling-back) and restore the dump of step 3. |
 
@@ -356,5 +355,7 @@ content tables of production with the local ones. `user` (the production passwor
   baseline was marked as executed on the server between the upload and the migrations
   (`doctrine:migrations:version 'DoctrineMigrations\Version20261103080725' --add`), after a rehearsal on a copy
   of the production database. The content was then published from the local database.
+- **Legacy flow removed (November 2026):** the `production` branch, the `prod-legacy` tasks, their scripts and
+  `~/deploy.sh` on the server were deleted once two releases had gone through `prod:release`.
 - **Maintenance page on LiteSpeed:** Hostinger's LiteSpeed does not apply the rewrite rules to error documents,
   so the root `.htaccess` points `ErrorDocument 503` to the real path, `/public/maintenance.html`.
