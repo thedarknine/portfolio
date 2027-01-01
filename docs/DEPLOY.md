@@ -221,7 +221,7 @@ Protected paths, never sent nor deleted:
 | | |
 | --- | --- |
 | **Runs on** | The server |
-| **Does** | Runs the Doctrine migrations, clears and warms up the production cache, then dumps the sitemap. |
+| **Does** | Deletes the cache of the previous release, runs the Doctrine migrations, clears and warms up the production cache, then dumps the sitemap. |
 | **Changes** | The database schema (if the release has migrations), `var/cache/prod/`, `public/sitemap*.xml`. |
 | **On failure** | The site stays in maintenance. If a migration failed, the database may be half migrated: [roll back](#rolling-back) and restore the dump of step 3. |
 

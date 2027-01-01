@@ -6,7 +6,7 @@
 #   dump-db                 Writes a gzip dump of the production database to stdout
 #   env                     Writes the production .env.local to stdout
 #   maintenance on|off      Creates or deletes maintenance.flag
-#   finalize                Runs the migrations, warms up the cache and dumps the sitemap
+#   finalize                Deletes the old cache, runs the migrations, warms up the cache and dumps the sitemap
 #   status                  Writes the REVISION file (version, commit, date)
 #   logs [lines]            Writes the end of var/log/prod.log
 #
@@ -56,6 +56,10 @@ maintenance)
     ;;
 finalize)
     export APP_ENV=prod APP_DEBUG=0
+    # var/ is kept by the upload: the container compiled by the previous release may use classes that moved
+    # or no longer exist, and every command below would fail while loading it
+    log "Deleting the cache of the previous release"
+    rm -rf var/cache/prod
     log "Running the migrations"
     php bin/console doctrine:migrations:migrate --no-interaction --allow-no-migration >&2
     log "Clearing and warming up the cache"
