@@ -9,7 +9,7 @@ QA tools, git hooks, CI), extended with the tools and the deployment specific to
 
 ## Stack
 
-- **Symfony 8.1** on **PHP 8.4** (FPM, Alpine)
+- **Symfony 8.2** on **PHP 8.4** (FPM, Alpine)
 - **Twig**, **Symfony UX** Icons, **AssetMapper** and **Tailwind CSS v4** (standalone binary)
 - **Doctrine ORM 3** and Migrations on **MariaDB 11.8**, the production engine and version
 - **EasyAdmin 5** back office, secured with a login form, Google Authenticator 2FA and a rate limiter
