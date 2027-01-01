@@ -14,7 +14,7 @@ services:
 
   db:
     # Portfolio: MariaDB, same engine and version as production (Hostinger)
-    image: mariadb:${MARIADB_VERSION:-11.8}
+    image: mariadb:${MARIADB_VERSION:-12.3.4}
     container_name: ${PROJECT_SLUG:-portfolio}-db
     restart: unless-stopped
     environment:
@@ -22,6 +22,8 @@ services:
       - MARIADB_DATABASE=${DB_NAME}
       - MARIADB_USER=${DB_USER}
       - MARIADB_PASSWORD=${DB_PASS}
+      # Upgrades the system tables of the existing data when MARIADB_VERSION changes
+      - MARIADB_AUTO_UPGRADE=1
     ports:
       - "${DB_PORT:-3306}:3306"
     command:
