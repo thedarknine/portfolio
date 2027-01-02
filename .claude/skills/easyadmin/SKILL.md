@@ -17,7 +17,7 @@ description: >-
 license: MIT
 metadata:
   author: EasyCorp
-  easyadmin-version: '5.10.2'
+  easyadmin-version: '5.14.0'
   installed-by: 'easyadmin:ai:install'
 ---
 
@@ -185,8 +185,9 @@ The same pages are online at `https://symfony.com/bundles/EasyAdminBundle/curren
 - `MoneyField::new('price')` has no `currency` argument: call
   `->setCurrency('EUR')` or `->setCurrencyPropertyPath('currency')`, and
   `->setStoredAsCents()` when the database stores integers (it has no effect
-  with `->useMoneyObject()`). Without a currency the page throws; with a
-  property path, that property cannot be null on the `new` page.
+  with `->useMoneyObject()`). `Crud::setCurrency('EUR')` in the dashboard sets
+  the default for all money fields. Without any currency the page throws; without
+  that default, the property of the path cannot be null on the `new` page.
 - Form layout uses the static methods `FormField::addTab('Details')`,
   `FormField::addFieldset('Pricing')`, `FormField::addColumn(6)` and
   `FormField::addRow()`. `FormField::addPanel()` was removed in 5.0. The first
@@ -209,8 +210,8 @@ The same pages are online at `https://symfony.com/bundles/EasyAdminBundle/curren
   and the validation methods are `maxSize()` and `mimeTypes()` without a
   `set` prefix. `[day]`, `[month]` and `[year]` are deprecated placeholders;
   use `[DD]`, `[MM]`, `[YYYY]`.
-- Properties edited through forms must be nullable, because Symfony Forms
-  calls the setter with `null` before validation runs.
+- Setters of numbers, dates and associations edited in forms must accept `null`:
+  Symfony calls them with `null` when the field is empty, before validation.
 - Similar names differ across fields: `setNumDecimals()` (Number, Money,
   Percent) versus `setNumOfRows()` (Textarea, TextEditor, CodeEditor);
   `setStoredAsCents()` (Money), `setStoredAsFractional()` (Percent),
@@ -231,9 +232,9 @@ The same pages are online at `https://symfony.com/bundles/EasyAdminBundle/curren
 - `{id}` (or `{entityId}`) in the path is what makes a custom action an
   entity action: the route carries the entity id and Symfony injects the typed
   entity (`public function publish(Product $product)`). Without the
-  placeholder the method cannot receive the entity. Without DoctrineBundle's
-  `controller_resolver.auto_mapping`, add `#[MapEntity]` to the argument; with
-  `{entityId}` use the mapped form `{entityId:product.id}`. Only when a typed
+  placeholder the method cannot receive the entity. With `{entityId}`, add
+  `#[MapEntity(id: 'entityId')]` to the argument or use the mapped form
+  `{entityId:product.id}`. Only when a typed
   argument is impossible, inject `AdminContext $context` and read
   `$context->getEntity()->getInstance()`, which is nullable and untyped.
 - Batch actions also need `#[AdminRoute('/approve', name: 'approve', options: ['methods' => ['POST']])]`
@@ -283,8 +284,9 @@ The same pages are online at `https://symfony.com/bundles/EasyAdminBundle/curren
 - `Crud::setEntityPermission('ROLE_EDITOR')` is evaluated per entity as
   `is_granted($permission, $entity)`: the index page hides the rows the user
   cannot see, and the detail, edit, new, delete and batch delete actions throw
-  `InsufficientEntityPermissionException`. It does not restrict custom actions
-  or the index page itself.
+  `InsufficientEntityPermissionException`. Custom entity actions requested with
+  the ID of a denied entity throw `ForbiddenActionException`. It does not
+  restrict the index page itself.
 - Action permissions and `disable()` are checked per action, on the button and on the URL.
   `setPermission(Action::INDEX, 'ROLE_ADMIN')` blocks index, autocomplete and filters, not detail, edit, new or delete.
   A custom action URL (`linkToCrudAction()`, or `linkToRoute()` to an admin route of the same CRUD controller)
@@ -294,9 +296,10 @@ The same pages are online at `https://symfony.com/bundles/EasyAdminBundle/curren
 - `MenuItem::setPermission()` only hides the menu item; the linked pages stay
   reachable unless their actions are protected too.
 - Field-level access: `IntegerField::new('sales')->setPermission('ROLE_ADMIN')`
-  hides the field on every page for other users. Every `setPermission()`
-  accepts a `new Expression('"ROLE_EDITOR" in role_names')` besides a role
-  string.
+  hides the field on every page for other users. On `FormField::addTab()`,
+  `addColumn()` or `addFieldset()` it also hides the fields inside them.
+  Every `setPermission()` accepts a `new Expression('"ROLE_EDITOR" in role_names')`
+  besides a role string.
 
 ## Functional tests
 
@@ -336,5 +339,5 @@ The same pages are online at `https://symfony.com/bundles/EasyAdminBundle/curren
 - Lifecycle hooks: override `persistEntity()`, `updateEntity()`,
   `deleteEntity()` or `createEntity()` in the controller, or subscribe by
   class name to the events in `vendor/easycorp/easyadmin-bundle/src/Event/`
-  (`BeforeEntityPersistedEvent`, `BeforeCrudActionEvent`...). Only the `*CrudActionEvent` events can return a
-  `Response`.
+  (`BeforeEntityPersistedEvent`, `BeforeCrudActionEvent`...). The `*CrudActionEvent`, `*EntityDeletedEvent`,
+  `AfterEntityPersistedEvent` and `AfterEntityUpdatedEvent` events can return a `Response`.

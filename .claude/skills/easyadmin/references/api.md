@@ -163,6 +163,7 @@ renderAsButton(ButtonType|string $buttonType = ButtonType::Submit): self
 renderAsForm(bool $renderAsForm = true): self
 renderAsLink(bool $renderAsLink = true): self
 setCssClass(string $cssClass): self
+setHtmlAttribute(string $name, TranslatableInterface|string $value): self
 setHtmlAttributes(array $attributes): self
 setIcon(?string $icon): self
 setLabel(TranslatableInterface|bool|callable|string|null $label): self
@@ -194,6 +195,7 @@ displayIf(callable $callable): self
 getAsDto(): ActionGroupDto
 removeAction(string $actionName): self
 setCssClass(string $cssClass): self
+setHtmlAttribute(string $name, string $value): self
 setHtmlAttributes(array $attributes): self
 setIcon(?string $icon): self
 setLabel(TranslatableInterface|false|string|null $label): self
@@ -289,6 +291,7 @@ renderContentMaximized(bool $maximized = true): self
 renderSidebarMinimized(bool $minimized = true): self
 setAutofocusSearch(bool $autofocusSearch = true): self
 setBadgeVariant(BadgeVariant|string $variant): self
+setCurrency(string $currencyCode): self
 setDateFormat(string $formatOrPattern): self
 setDateIntervalFormat(string $format): self
 setDateTimeFormat(string $dateFormatOrPattern, string $timeFormat = DateTimeField::FORMAT_NONE): self
@@ -1163,6 +1166,7 @@ const OPTION_DOWNLOADABLE = 'downloadable'
 const OPTION_FILE_CONSTRAINTS = 'fileConstraints'
 const OPTION_FLYSYSTEM_STORAGE = 'flysystemStorage'
 const OPTION_FLYSYSTEM_URL_PREFIX = 'flysystemUrlPrefix'
+const OPTION_HEIGHT = 'height'
 const OPTION_MAX_SIZE = 'maxSize'
 const OPTION_MAX_SIZE_MESSAGE = 'maxSizeMessage'
 const OPTION_MIME_TYPES = 'mimeTypes'
@@ -1188,6 +1192,7 @@ setBasePath(string $path): self
 setFileConstraints(Constraint|array $constraints): self
 setFlysystemStorage(string $storageName): self
 setFlysystemUrlPrefix(string $urlPrefix): self
+setHeight(int $heightInPixels): self
 setUploadDir(string $uploadDirPath): self
 setUploadedFileNamePattern(Closure|string $patternOrCallable): self
 ```
@@ -1279,6 +1284,7 @@ const OPTION_DECIMAL_SEPARATOR = 'decimalSeparator'
 const OPTION_NUMBER_FORMAT = 'numberFormat'
 const OPTION_NUM_DECIMALS = 'numDecimals'
 const OPTION_ROUNDING_MODE = 'roundingMode'
+const OPTION_STORED_AS_BCMATH_NUMBER = 'storedAsBcMathNumber'
 const OPTION_STORED_AS_STRING = 'storedAsString'
 const OPTION_THOUSANDS_SEPARATOR = 'thousandsSeparator'
 
@@ -1288,6 +1294,7 @@ setDecimalSeparator(string $separator): self
 setNumDecimals(int $num): self
 setNumberFormat(string $sprintfFormat): self
 setRoundingMode(int $mode): self
+setStoredAsBcMathNumber(bool $asBcMathNumber = true): self
 setStoredAsString(bool $asString = true): self
 setThousandsSeparator(string $separator): self
 ```
@@ -1661,6 +1668,7 @@ setAll(array $parameters): AdminUrlGeneratorInterface
 setController(string $crudControllerFqcn): AdminUrlGeneratorInterface
 setDashboard(string $dashboardControllerFqcn): AdminUrlGeneratorInterface
 setEntityId(mixed $entityId): AdminUrlGeneratorInterface
+setFragment(string $fragment): self
 setId(mixed $id): self
 setRoute(string $routeName, array $routeParameters = []): AdminUrlGeneratorInterface
 unset(string $paramName): AdminUrlGeneratorInterface
