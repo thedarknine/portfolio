@@ -32,7 +32,7 @@ class SkillTypeRepository extends ServiceEntityRepository
         return $this->createQueryBuilder('sklt')
             ->select('sklt')
             ->andWhere('sklt.published = 1')
-            ->orderBy('sklt.position', 'ASC')
+            ->orderBy('sklt.position', \SortDirection::Ascending)
             ->getQuery()
             ->getResult();
     }

@@ -9,9 +9,9 @@ QA tools, git hooks, CI), extended with the tools and the deployment specific to
 
 ## Stack
 
-- **Symfony 8.1** on **PHP 8.4** (FPM, Alpine)
+- **Symfony 8.2** on **PHP 8.4** (FPM, Alpine)
 - **Twig**, **Symfony UX** Icons, **AssetMapper** and **Tailwind CSS v4** (standalone binary)
-- **Doctrine ORM 3** and Migrations on **MariaDB 11.8**, the production engine and version
+- **Doctrine ORM 3** and Migrations on **MariaDB 12.3**, the production engine and version
 - **EasyAdmin 5** back office, secured with a login form, Google Authenticator 2FA and a rate limiter
 - **Altcha** anti-spam on the contact form, **Symfony Mailer** caught by **Mailpit** in development
 - **Gedmo** extensions (sluggable, timestampable, sortable), **Carbon**, **Presta Sitemap**
@@ -22,7 +22,7 @@ QA tools, git hooks, CI), extended with the tools and the deployment specific to
 | --------- | ------------------- | ------------------------------- | ------------- | ----------- |
 | `app`     | `portfolio-app`     | PHP 8.4 FPM Alpine (custom)     | -             | all         |
 | `engine`  | `portfolio-server`  | `nginx:1.30-alpine`             | `APP_PORT`    | all         |
-| `db`      | `portfolio-db`      | `mariadb:11.8`                  | `DB_PORT`     | dev         |
+| `db`      | `portfolio-db`      | `mariadb:12.3.4`                | `DB_PORT`     | dev         |
 | `adm`     | `portfolio-adm`     | `adminneoorg/adminneo`          | `ADM_PORT`    | dev         |
 | `mailpit` | `portfolio-mailpit` | `axllent/mailpit`               | `MAIL_PORT`   | dev         |
 | `chrome`  | `portfolio-chrome`  | `seleniarm/standalone-chromium` | -             | dev         |
@@ -186,7 +186,7 @@ dependencies.
 
 ## Deployment
 
-The site is hosted on **Hostinger** (Premium Web Hosting, MariaDB 11.8). Two subdomains serve the
+The site is hosted on **Hostinger** (Premium Web Hosting, MariaDB 12.3). Two subdomains serve the
 static files, outside this repository:
 
 - `docs.carolinenoyer.fr`: documents (resume, reports, articles)

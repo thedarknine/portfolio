@@ -32,7 +32,7 @@ class SkillRepository extends ServiceEntityRepository
         return $this->createQueryBuilder('s')
             ->addSelect('st')
             ->join('s.skillType', 'st')
-            ->orderBy('s.position', 'ASC')
+            ->orderBy('s.position', \SortDirection::Ascending)
             ->getQuery()
             ->getResult();
     }
@@ -48,7 +48,7 @@ class SkillRepository extends ServiceEntityRepository
             ->where('st.id = :skillTypeId')
             ->andWhere('st.published = 1')
             ->setParameter('skillTypeId', $skillTypeId)
-            ->orderBy('s.position', 'ASC')
+            ->orderBy('s.position', \SortDirection::Ascending)
             ->getQuery()
             ->getResult();
     }
@@ -64,7 +64,7 @@ class SkillRepository extends ServiceEntityRepository
             ->andWhere('type.published = 1')
             ->innerJoin('skl.skillType', 'type')
             ->addSelect('type')
-            ->orderBy('skl.position', 'ASC')
+            ->orderBy('skl.position', \SortDirection::Ascending)
             ->getQuery()
             ->getResult();
 

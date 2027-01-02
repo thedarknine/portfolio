@@ -217,7 +217,7 @@ class GenerateFixturesCommand extends Command
                     }
 
                     if (null !== $chosenGetter && method_exists($record, $setter)) {
-                        $value = $record->$chosenGetter();
+                        $value = $record->{$chosenGetter}();
 
                         if (is_null($value)) {
                             $formattedValue = 'null';
@@ -241,7 +241,7 @@ class GenerateFixturesCommand extends Command
                     $setter = 'set' . ucfirst($assocName);
 
                     if ($metadata->isSingleValuedAssociation($assocName) && method_exists($record, $getter) && method_exists($record, $setter)) {
-                        $associatedObject = $record->$getter();
+                        $associatedObject = $record->{$getter}();
 
                         if (null !== $associatedObject) {
                             $targetClass     = $metadata->getAssociationTargetClass($assocName);
@@ -271,7 +271,7 @@ class GenerateFixturesCommand extends Command
 
                     if ($metadata->isCollectionValuedAssociation($assocName) && $isOwningSide) {
                         if (method_exists($record, $getter) && method_exists($record, $adder)) {
-                            $associatedCollection = $record->$getter();
+                            $associatedCollection = $record->{$getter}();
 
                             foreach ($associatedCollection as $associatedObject) {
                                 $targetClass     = $metadata->getAssociationTargetClass($assocName);
